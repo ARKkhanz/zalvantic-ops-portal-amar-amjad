@@ -117,7 +117,7 @@ describe('Week 8 Capstone End-to-End Lifecycle Verification', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .attach('file', Buffer.from(csvContent, 'utf-8'), 'interns.csv');
     expect(importRes.status).toBe(200);
-    expect(importRes.body.created).toBe(1);
+    expect(importRes.body.summary.importedCount).toBe(1);
 
     const internUser = await User.findOne({ email: 'sara.capstone@example.com' }).lean();
     expect(internUser).toBeTruthy();
