@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { ICohort } from './Cohort';
 import { IUser } from './User';
 
 export type InternStatus = 'active' | 'inactive' | 'completed' | 'dropped';
@@ -6,6 +7,7 @@ export type InternStatus = 'active' | 'inactive' | 'completed' | 'dropped';
 export interface IIntern extends Document {
   user: mongoose.Types.ObjectId | IUser;
   cohort: string;
+  cohortId?: mongoose.Types.ObjectId | ICohort | null;
   domain: string;
   status: InternStatus;
   createdAt: Date;
@@ -24,6 +26,11 @@ const internSchema = new Schema<IIntern>(
       type: String,
       trim: true,
       default: 'Unassigned',
+    },
+    cohortId: {
+      type: Schema.Types.ObjectId,
+      ref: 'Cohort',
+      default: null,
     },
     domain: {
       type: String,
