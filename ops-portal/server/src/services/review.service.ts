@@ -6,6 +6,7 @@ import { IReview, Review, ReviewOutcome } from '../models/Review';
 import { ISubmission, Submission } from '../models/Submission';
 import { ITask, Task } from '../models/Task';
 import { IUser, User, UserRole } from '../models/User';
+import { checkAndIssueCertificate } from './certificate.service';
 import { objectIdSchema } from './intern.service';
 
 const scoreCriterionSchema = z.coerce
@@ -188,6 +189,13 @@ export async function submitReview(
 
   submission.status = input.outcome;
   await submission.save();
+
+  if (input.outcome === 'approved') {
+    const internIdStr = isPopulatedIntern(submission.intern)
+      ? submission.intern._id.toString()
+      : submission.intern.toString();
+    await checkAndIssueCertificate(internIdStr);
+  }
 
   const populated = await review.populate([
     { path: 'reviewer', select: 'name email' },
