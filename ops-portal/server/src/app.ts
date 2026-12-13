@@ -1,12 +1,12 @@
-﻿import mongoose from 'mongoose';
-import cors from 'cors';
+﻿import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import mongoose from 'mongoose';
 import { errorMiddleware, notFoundHandler } from './middleware/error.middleware';
 import { apiRateLimiter } from './middleware/rateLimit.middleware';
 import { sanitizeInputMiddleware } from './middleware/sanitize.middleware';
-import authRouter from './routes/auth.routes';
 import auditRouter from './routes/audit.routes';
+import authRouter from './routes/auth.routes';
 import certificateRouter from './routes/certificate.routes';
 import cohortRouter from './routes/cohort.routes';
 import internRouter from './routes/intern.routes';
@@ -52,7 +52,6 @@ app.get('/api/health', (_req, res) => {
     uptimeSeconds: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),
   });
-});
 });
 
 app.use('/api/auth', authRouter);
