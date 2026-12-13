@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import app from './app';
+import { startScheduler, stopScheduler } from './jobs/taskRelease.job';
 
 dotenv.config();
 
@@ -21,10 +22,18 @@ async function startServer(): Promise<void> {
   try {
     await mongoose.connect(MONGODB_URI);
     console.log('Connected to MongoDB');
+    startScheduler();
 
-    app.listen(PORT, () => {
+    const server = app.listen(PORT, () => {
       console.log(`Server listening on http://localhost:${PORT}`);
     });
+
+    const shutdown = () => {
+      stopScheduler();
+      server.close(() => process.exit(0));
+    };
+    process.on('SIGINT', shutdown);
+    process.on('SIGTERM', shutdown);
   } catch (error) {
     console.error('Failed to start server:', error);
     process.exit(1);
