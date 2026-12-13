@@ -1,3 +1,4 @@
+﻿import { Cohort } from '../models/Cohort';
 import { Intern } from '../models/Intern';
 import { Task } from '../models/Task';
 import { recordAuditLog } from './audit.service';
@@ -42,8 +43,14 @@ export async function processScheduledTasks(
       },
     });
 
+    const cohortDoc = await Cohort.findById(task.cohort).lean();
+    const cohortMatchers: Record<string, unknown>[] = [{ cohortId: task.cohort }, { cohort: String(task.cohort) }];
+    if (cohortDoc?.name) {
+      cohortMatchers.push({ cohort: cohortDoc.name });
+    }
+
     const activeInterns = await Intern.find({
-      cohort: task.cohort,
+      $or: cohortMatchers,
       domain: task.domain,
       status: 'active',
     }).populate('user', 'name email');
