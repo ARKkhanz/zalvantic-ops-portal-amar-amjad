@@ -7,16 +7,15 @@ import {
   useState,
 } from 'react';
 import {
+  ACCESS_TOKEN_KEY,
   ApiError,
   AuthUser,
   getMeRequest,
   loginRequest,
+  REFRESH_TOKEN_KEY,
   refreshRequest,
   registerRequest,
 } from '../api/auth.api';
-
-const ACCESS_TOKEN_KEY = 'zalvantic_access_token';
-const REFRESH_TOKEN_KEY = 'zalvantic_refresh_token';
 
 interface AuthContextValue {
   user: AuthUser | null;

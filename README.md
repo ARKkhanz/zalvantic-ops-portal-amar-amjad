@@ -67,7 +67,18 @@ To verify the production TypeScript & Vite build:
 npm run build
 ```
 
-### 5. Run Automated Tests
+### 5. Seed Synthetic Demo Users (Optional)
+Create 1 admin, 1 reviewer, and 3 synthetic `@example.com` interns for local manual testing:
+```bash
+cd ops-portal/server
+npm run seed
+```
+Demo credentials (all use password `Password123!`):
+- Admin: `admin@example.com`
+- Reviewer: `reviewer@example.com`
+- Interns: `maya.intern@example.com`, `liam.intern@example.com`, `sofia.intern@example.com`
+
+### 6. Run Automated Tests
 Integration tests use Jest, Supertest, and `mongodb-memory-server`, so no external MongoDB process is required:
 ```bash
 cd ops-portal/server
@@ -80,3 +91,8 @@ npm test
 - **Express App vs Server Separation**: Exporting the configured Express instance from `src/app.ts` separately from `src/server.ts` allows Supertest integration tests to mount the full HTTP pipeline against an in-memory MongoDB instance without binding a network port.
 - **Defense-in-Depth on Passwords**: Marking `passwordHash` with `select: false` on the Mongoose schema and stripping `passwordHash` and `__v` in `toJSON` prevents accidental credential leakage even if a user document is serialized directly.
 - **Dual-Secret JWT & Silent Refresh**: Signing short-lived access tokens (`15m`) and longer-lived refresh tokens (`7d`) with distinct secrets limits exposure if an access token is compromised, while allowing the React `AuthProvider` to transparently refresh expired access tokens on `401` responses before redirecting to `/login`.
+
+## Week 2 Learning Log
+- **Server-Side RBAC as Source of Truth**: Hiding UI buttons and redirecting routes in React improves UX, but real security requires `requireRole(...allowedRoles)` on the Express router plus ownership checks (`intern.user._id === req.user.userId`) on `GET /api/interns/:id`.
+- **Express Route Ordering (`/me` before `/:id`)**: Registering `/api/interns/me` ahead of `/api/interns/:id` ensures Express does not try to validate `"me"` as a 24-character MongoDB ObjectId.
+- **Cross-Collection Search**: Supporting `?search=<term>` across populated user fields (`name`, `email`) and `Intern` fields (`domain`, `cohort`, `status`) via escaped regex matching keeps filtering fast and predictable without adding full-text index complexity prematurely.
