@@ -113,7 +113,7 @@ describe('Week 8 Capstone End-to-End Lifecycle Verification', () => {
     ].join('\n');
 
     const importRes = await request(app)
-      .post('/api/interns/import-csv')
+      .post('/api/interns/import')
       .set('Authorization', `Bearer ${adminToken}`)
       .attach('file', Buffer.from(csvContent, 'utf-8'), 'interns.csv');
     expect(importRes.status).toBe(200);
