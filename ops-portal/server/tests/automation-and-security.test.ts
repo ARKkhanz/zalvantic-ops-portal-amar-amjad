@@ -108,7 +108,7 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
   });
 
   it('executes a simulated 8-week automated run: scheduled releases, emails, deadline closure, reviews, and Week 8 certificate issuance', async () => {
-    const baseTime = Date.now() + 24 * 3600 * 1000;
+    const baseTime = Date.now() - 60 * 1000;
     const weekMs = 7 * 24 * 3600 * 1000;
     const tasks = [];
 
