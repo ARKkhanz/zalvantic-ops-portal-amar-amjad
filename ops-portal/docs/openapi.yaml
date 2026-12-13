@@ -12,7 +12,9 @@ tags:
   - name: Auth
     description: Registration, login, token refresh, and current user profile
   - name: Interns
-    description: Role-protected intern profile management and directory search
+    description: Role-protected intern profile management, CSV import, and directory search
+  - name: Cohorts
+    description: Cohort and domain management
 components:
   securitySchemes:
     bearerAuth:
@@ -208,6 +210,75 @@ components:
           example: Intern deleted successfully
         id:
           type: string
+    PaginationMeta:
+      type: object
+      required: [total, page, limit, totalPages]
+      properties:
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        totalPages:
+          type: integer
+    CohortStatus:
+      type: string
+      enum: [upcoming, active, completed]
+    CohortRecord:
+      type: object
+      required: [id, name, startDate, domains, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          example: Cohort 2026-Q4
+        startDate:
+          type: string
+          format: date-time
+        domains:
+          type: array
+          items:
+            type: string
+        status:
+          $ref: '#/components/schemas/CohortStatus'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    CsvImportReport:
+      type: object
+      required: [summary, imported, errors]
+      properties:
+        summary:
+          type: object
+          required: [totalRows, importedCount, failedCount]
+          properties:
+            totalRows:
+              type: integer
+            importedCount:
+              type: integer
+            failedCount:
+              type: integer
+        imported:
+          type: array
+          items:
+            $ref: '#/components/schemas/InternRecord'
+        errors:
+          type: array
+          items:
+            type: object
+            required: [row, email, reason]
+            properties:
+              row:
+                type: integer
+              email:
+                type: string
+              reason:
+                type: string
     ErrorResponse:
       type: object
       required: [message]
@@ -401,6 +472,22 @@ paths:
           name: domain
           schema:
             type: string
+        - in: query
+          name: cohort
+          schema:
+            type: string
+          description: Cohort ID or cohort name
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
       responses:
         '200':
           description: List of matching interns
@@ -495,6 +582,106 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/interns/import:
+    post:
+      tags: [Interns]
+      summary: Bulk import interns from a CSV file (Admin only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                cohortId:
+                  type: string
+      responses:
+        '200':
+          description: Row-by-row import summary and error report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsvImportReport'
+        '400':
+          description: Missing, empty, or malformed CSV file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden (Admin role required)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/cohorts:
+    post:
+      tags: [Cohorts]
+      summary: Create a new cohort with allowed domains (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Cohort created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate cohort name
+    get:
+      tags: [Cohorts]
+      summary: List cohorts (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated cohorts list
+        '403':
+          description: Forbidden
+  /api/cohorts/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Cohorts]
+      summary: Get cohort details and intern counts per domain (Admin and Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort details with domain counts
+        '404':
+          description: Cohort not found
+    patch:
+      tags: [Cohorts]
+      summary: Update cohort details or domains (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort updated
+        '403':
+          description: Forbidden (Admin role required)
+    delete:
+      tags: [Cohorts]
+      summary: Delete cohort if no interns are assigned (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort deleted
+        '400':
+          description: Cohort still has assigned interns
+        '403':
+          description: Forbidden (Admin role required)
     patch:
       tags: [Interns]
       summary: Update an intern profile (Admin only)
@@ -537,6 +724,106 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/interns/import:
+    post:
+      tags: [Interns]
+      summary: Bulk import interns from a CSV file (Admin only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                cohortId:
+                  type: string
+      responses:
+        '200':
+          description: Row-by-row import summary and error report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsvImportReport'
+        '400':
+          description: Missing, empty, or malformed CSV file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden (Admin role required)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/cohorts:
+    post:
+      tags: [Cohorts]
+      summary: Create a new cohort with allowed domains (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Cohort created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate cohort name
+    get:
+      tags: [Cohorts]
+      summary: List cohorts (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated cohorts list
+        '403':
+          description: Forbidden
+  /api/cohorts/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Cohorts]
+      summary: Get cohort details and intern counts per domain (Admin and Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort details with domain counts
+        '404':
+          description: Cohort not found
+    patch:
+      tags: [Cohorts]
+      summary: Update cohort details or domains (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort updated
+        '403':
+          description: Forbidden (Admin role required)
+    delete:
+      tags: [Cohorts]
+      summary: Delete cohort if no interns are assigned (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort deleted
+        '400':
+          description: Cohort still has assigned interns
+        '403':
+          description: Forbidden (Admin role required)
     delete:
       tags: [Interns]
       summary: Delete an intern profile (Admin only)
@@ -573,3 +860,103 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/interns/import:
+    post:
+      tags: [Interns]
+      summary: Bulk import interns from a CSV file (Admin only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                cohortId:
+                  type: string
+      responses:
+        '200':
+          description: Row-by-row import summary and error report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsvImportReport'
+        '400':
+          description: Missing, empty, or malformed CSV file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden (Admin role required)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/cohorts:
+    post:
+      tags: [Cohorts]
+      summary: Create a new cohort with allowed domains (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Cohort created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate cohort name
+    get:
+      tags: [Cohorts]
+      summary: List cohorts (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated cohorts list
+        '403':
+          description: Forbidden
+  /api/cohorts/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Cohorts]
+      summary: Get cohort details and intern counts per domain (Admin and Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort details with domain counts
+        '404':
+          description: Cohort not found
+    patch:
+      tags: [Cohorts]
+      summary: Update cohort details or domains (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort updated
+        '403':
+          description: Forbidden (Admin role required)
+    delete:
+      tags: [Cohorts]
+      summary: Delete cohort if no interns are assigned (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cohort deleted
+        '400':
+          description: Cohort still has assigned interns
+        '403':
+          description: Forbidden (Admin role required)
