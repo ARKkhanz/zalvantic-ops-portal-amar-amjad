@@ -108,7 +108,7 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
   });
 
   it('executes a simulated 8-week automated run: scheduled releases, emails, deadline closure, reviews, and Week 8 certificate issuance', async () => {
-    const baseTime = Date.now() - 60 * 1000;
+    const baseTime = Date.now() + 24 * 3600 * 1000;
     const weekMs = 7 * 24 * 3600 * 1000;
     const tasks = [];
 
@@ -133,7 +133,7 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
       const task = tasks[week - 1];
       const releaseSimTime = new Date(task.releaseAt.getTime() + 60 * 1000);
 
-      // 1. Trigger scheduled release
+      // 1. Trigger scheduled release at simulated Week N release timestamp
       const relResult = await processScheduledTasks(releaseSimTime);
       expect(relResult.releasedCount).toBe(1);
       expect(relResult.emailsSent).toBe(1);
@@ -143,12 +143,18 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
       expect(repeatResult.releasedCount).toBe(0);
       expect(repeatResult.emailsSent).toBe(0);
 
+      // Align wall-clock releaseAt so HTTP submit endpoint sees task as currently released
+      await Task.updateOne(
+        { _id: task._id },
+        { $set: { releaseAt: new Date(Date.now() - 60 * 1000) } }
+      );
+
       // 2. Intern submits task
       const submitRes = await request(app)
         .post(`/api/tasks/${task._id.toString()}/submit`)
         .set('Authorization', `Bearer ${internToken}`)
         .send({
-          repoUrl: `https://github.com/zalvantic-intern/week-${week}-solution`,
+          links: [`https://github.com/zalvantic-intern/week-${week}-solution`],
           notes: `Completed all Week ${week} requirements.`,
         });
       expect(submitRes.status).toBe(201);
@@ -157,10 +163,9 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
 
       // 3. Reviewer approves submission
       const reviewRes = await request(app)
-        .post('/api/reviews')
+        .post(`/api/submissions/${submissionId}/review`)
         .set('Authorization', `Bearer ${reviewerToken}`)
         .send({
-          submissionId,
           scores: {
             codeQuality: 23,
             completeness: 24,
