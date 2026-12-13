@@ -123,3 +123,14 @@ Defined in `ops-portal/server/src/models/Intern.ts`:
 3. **Pagination & Multi-Filter Search (`GET /api/interns`)**:
    - Supports `?page=1&limit=10` (max `limit=100`), `?search=`, `?cohort=`, `?domain=`, and `?status=`.
    - Returns `{ interns, total, pagination: { total, page, limit, totalPages } }`.
+
+---
+
+## 8. Week 4: Weekly Tasks & Submissions
+1. **Task Model (`ops-portal/server/src/models/Task.ts`)**:
+   - Compound unique index `{ cohort: 1, domain: 1, weekNumber: 1 }`.
+   - `releaseAt` gates intern visibility (`GET /api/tasks` excludes `releaseAt > now` for interns) and submission access (`POST /api/tasks/:taskId/submit` returns `403 Forbidden` before `releaseAt`).
+   - `dueAt`, `latePolicy` (`'allow_late' | 'block_late'`), and `gracePeriodHours` govern deadline enforcement.
+2. **Submission Model (`ops-portal/server/src/models/Submission.ts`)**:
+   - Compound unique index `{ task: 1, intern: 1 }` supporting clean resubmission before approval.
+   - Server computes `isLate = submittedAt > task.dueAt` and sets `status` (`'submitted'` or `'late'`), reserving `'approved'` and `'changes_requested'` for Week 5 reviews.

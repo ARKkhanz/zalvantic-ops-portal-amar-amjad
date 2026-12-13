@@ -3,6 +3,8 @@ import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import { Cohort, CohortStatus } from '../models/Cohort';
 import { Intern, InternStatus } from '../models/Intern';
+import { Submission } from '../models/Submission';
+import { Task } from '../models/Task';
 import { User, UserRole } from '../models/User';
 
 dotenv.config();
@@ -138,6 +140,60 @@ async function runSeed(): Promise<void> {
   }
 
   console.log('Seed completed. Demo password for all seeded users:', DEMO_PASSWORD);
+
+  // Seed sample Week 1 (released) and Week 2 (upcoming) tasks for Cohort 2026-Q1
+  const q1CohortId = cohortMap.get('Cohort 2026-Q1');
+  if (q1CohortId) {
+    const now = Date.now();
+    const week1Task = await Task.findOneAndUpdate(
+      { cohort: q1CohortId, domain: 'MERN / MEAN Stack', weekNumber: 1 },
+      {
+        $setOnInsert: {
+          title: 'Week 1: Project Setup & JWT Auth',
+          brief: 'Initialize Express + React TypeScript workspace with JWT auth.',
+          releaseAt: new Date(now - 3 * 24 * 3600 * 1000),
+          dueAt: new Date(now + 4 * 24 * 3600 * 1000),
+          latePolicy: 'allow_late',
+          gracePeriodHours: 0,
+        },
+      },
+      { upsert: true, new: true }
+    );
+
+    await Task.findOneAndUpdate(
+      { cohort: q1CohortId, domain: 'MERN / MEAN Stack', weekNumber: 2 },
+      {
+        $setOnInsert: {
+          title: 'Week 2: RBAC & Interns Directory',
+          brief: 'Implement role middleware and Interns CRUD.',
+          releaseAt: new Date(now + 7 * 24 * 3600 * 1000),
+          dueAt: new Date(now + 14 * 24 * 3600 * 1000),
+          latePolicy: 'block_late',
+          gracePeriodHours: 0,
+        },
+      },
+      { upsert: true, new: true }
+    );
+
+    const mayaUser = await User.findOne({ email: 'maya.intern@example.com' });
+    const mayaIntern = mayaUser ? await Intern.findOne({ user: mayaUser._id }) : null;
+    if (mayaIntern && week1Task) {
+      await Submission.findOneAndUpdate(
+        { task: week1Task._id, intern: mayaIntern._id },
+        {
+          $setOnInsert: {
+            links: ['https://github.com/example/zalvantic-week1/pull/1'],
+            note: 'Completed Week 1 auth foundation.',
+            submittedAt: new Date(),
+            isLate: false,
+            status: 'submitted',
+          },
+        },
+        { upsert: true, new: true }
+      );
+    }
+  }
+
   await mongoose.disconnect();
 }
 
