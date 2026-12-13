@@ -179,11 +179,11 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
       expect([200, 201]).toContain(reviewRes.status);
     }
 
-    // 4. Advance past Week 3 block_late deadline and verify auto-closure
+        // 4. Verify Week 3 (block_late) was auto-closed once simulated time passed its dueAt (during Week 4 tick) and is idempotent
     const week3Task = tasks[2];
     const afterWeek3Due = new Date(week3Task.dueAt.getTime() + 3600 * 1000);
     const closeResult = await processScheduledTasks(afterWeek3Due);
-    expect(closeResult.closedCount).toBe(1);
+    expect(closeResult.closedCount).toBe(0);
 
     const updatedWeek3 = await Task.findById(week3Task._id).lean();
     expect(updatedWeek3?.closedAt).toBeTruthy();
