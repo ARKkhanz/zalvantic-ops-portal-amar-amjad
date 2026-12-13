@@ -163,11 +163,10 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
 
       // 3. Reviewer approves submission
       const reviewRes = await request(app)
-        .post(`/api/reviews`)
+        .post('/api/reviews')
         .set('Authorization', `Bearer ${reviewerToken}`)
         .send({
-          scores: {
-            submissionId,
+          submissionId,
           scores: {
             codeQuality: 9,
             completeness: 9,
