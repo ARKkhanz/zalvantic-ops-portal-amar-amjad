@@ -21,6 +21,8 @@ tags:
     description: Intern work submissions and deadline tracking
   - name: Reviews
     description: Reviewer queue, rubric grading, and intern feedback timeline
+  - name: Certificates
+    description: Automatic certificate issuance, PDF/QR download, and public verification
 components:
   securitySchemes:
     bearerAuth:
@@ -502,7 +504,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -567,7 +626,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -649,6 +765,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -731,7 +904,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -806,6 +1036,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
           content:
             application/json:
               schema:
@@ -925,7 +1212,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Intern role cannot list directory)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Intern role cannot list directory)
           content:
             application/json:
               schema:
@@ -1042,7 +1386,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Intern accessing another intern's profile)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Intern accessing another intern's profile)
           content:
             application/json:
               schema:
@@ -1140,7 +1541,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1205,7 +1663,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1287,6 +1802,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1369,7 +1941,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1444,6 +2073,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
           content:
             application/json:
               schema:
@@ -1512,7 +2198,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1577,7 +2320,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1659,6 +2459,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1741,7 +2598,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1816,6 +2730,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
         '409':
           description: Duplicate cohort name
     get:
@@ -1882,6 +2853,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
   /api/cohorts/{id}:
     parameters:
       - in: path
@@ -1962,7 +2990,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -2027,7 +3112,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -2109,6 +3251,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -2191,7 +3390,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -2266,6 +3522,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -2331,7 +3644,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -2396,7 +3766,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -2478,6 +3905,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -2560,7 +4044,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -2635,6 +4176,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Interns]
       summary: Update an intern profile (Admin only)
@@ -2720,7 +4318,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -2785,7 +4440,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -2867,6 +4579,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -2949,7 +4718,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -3024,6 +4850,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
           content:
             application/json:
               schema:
@@ -3121,7 +5004,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -3186,7 +5126,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -3268,6 +5265,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -3350,7 +5404,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -3425,6 +5536,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
           content:
             application/json:
               schema:
@@ -3493,7 +5661,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -3558,7 +5783,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -3640,6 +5922,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -3722,7 +6061,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -3797,6 +6193,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
         '409':
           description: Duplicate cohort name
     get:
@@ -3863,6 +6316,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
   /api/cohorts/{id}:
     parameters:
       - in: path
@@ -3943,7 +6453,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -4008,7 +6575,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -4090,6 +6714,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -4172,7 +6853,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -4247,6 +6985,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -4312,7 +7107,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -4377,7 +7229,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -4459,6 +7368,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -4541,7 +7507,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -4616,6 +7639,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     delete:
       tags: [Interns]
       summary: Delete an intern profile (Admin only)
@@ -4695,7 +7775,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -4760,7 +7897,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -4842,6 +8036,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -4924,7 +8175,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -4999,6 +8307,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
           content:
             application/json:
               schema:
@@ -5096,7 +8461,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -5161,7 +8583,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -5243,6 +8722,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -5325,7 +8861,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -5400,6 +8993,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
           content:
             application/json:
               schema:
@@ -5468,7 +9118,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -5533,7 +9240,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -5615,6 +9379,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -5697,7 +9518,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -5772,6 +9650,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
         '409':
           description: Duplicate cohort name
     get:
@@ -5838,6 +9773,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
   /api/cohorts/{id}:
     parameters:
       - in: path
@@ -5918,7 +9910,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -5983,7 +10032,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -6065,6 +10171,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -6147,7 +10310,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -6222,6 +10442,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -6287,7 +10564,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -6352,7 +10686,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (Admin role required)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -6434,6 +10825,63 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -6516,7 +10964,64 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -6591,3 +11096,60 @@ paths:
       responses:
         '200':
           description: Timeline entries and summary metrics
+  /api/certificates/verify/{code}:
+    get:
+      tags: [Certificates]
+      summary: Publicly verify a certificate by its random verification code (No auth required)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Certificate is valid
+        '404':
+          description: Certificate not found
+  /api/certificates/me:
+    get:
+      tags: [Certificates]
+      summary: Get logged-in intern certificate and 8-task progress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Certificate status and progress
+  /api/certificates/{code}/pdf:
+    get:
+      tags: [Certificates]
+      summary: Download landscape A4 PDF certificate with embedded QR code
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PDF binary stream (application/pdf)
+        '403':
+          description: Forbidden
+        '404':
+          description: Certificate not found
+  /api/certificates/issue/{internId}:
+    post:
+      tags: [Certificates]
+      summary: Manually check eligibility and issue certificate (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Certificate issued
+        '400':
+          description: Fewer than 8 approved tasks
+  /api/certificates:
+    get:
+      tags: [Certificates]
+      summary: List issued certificates (Admin & Reviewer)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of issued certificates

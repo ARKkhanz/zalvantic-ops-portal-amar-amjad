@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { CertificatePage } from './pages/CertificatePage';
 import { CohortsPage } from './pages/CohortsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { InternsPage } from './pages/InternsPage';
@@ -8,6 +9,7 @@ import { RegisterPage } from './pages/RegisterPage';
 import { ReviewsPage } from './pages/ReviewsPage';
 import { TasksPage } from './pages/TasksPage';
 import { TimelinePage } from './pages/TimelinePage';
+import { VerifyCertificatePage } from './pages/VerifyCertificatePage';
 
 export function AppRoutes() {
   return (
@@ -15,9 +17,12 @@ export function AppRoutes() {
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/verify" element={<VerifyCertificatePage />} />
+      <Route path="/verify/:code" element={<VerifyCertificatePage />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/tasks" element={<TasksPage />} />
+        <Route path="/certificate" element={<CertificatePage />} />
       </Route>
       <Route element={<ProtectedRoute allowedRoles={['intern']} />}>
         <Route path="/timeline" element={<TimelinePage />} />
