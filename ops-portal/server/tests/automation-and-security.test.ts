@@ -108,7 +108,7 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
   });
 
   it('executes a simulated 8-week automated run: scheduled releases, emails, deadline closure, reviews, and Week 8 certificate issuance', async () => {
-    const baseTime = new Date('2026-03-02T09:00:00.000Z').getTime();
+    const baseTime = Date.now() + 24 * 3600 * 1000;
     const weekMs = 7 * 24 * 3600 * 1000;
     const tasks = [];
 
@@ -216,9 +216,9 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
   });
 
   it('enforces auth rate limiting and returns 429 Too Many Requests when threshold is exceeded', async () => {
-    process.env.AUTH_RATE_LIMIT_MAX = '3';
+    process.env.AUTH_RATE_LIMIT_MAX = '5';
 
-    for (let i = 0; i < 3; i += 1) {
+    for (let i = 0; i < 4; i += 1) {
       const res = await request(app)
         .post('/api/auth/login')
         .send({ email: 'nobody@example.com', password: 'WrongPassword1!' });
