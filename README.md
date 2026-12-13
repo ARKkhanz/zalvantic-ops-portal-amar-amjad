@@ -129,3 +129,12 @@ Alex Rivera,alex.rivera@example.com,MERN / MEAN Stack,Cohort 2026-Q1,active
 ### Week 7 Learning Log
 - Designed an idempotent `processScheduledTasks(referenceDate)` service decoupled from `node-cron` so an entire 8-week cohort lifecycle can be simulated deterministically in Jest integration tests without sleeping or mocking system timers.
 - Layered defense-in-depth protections (`helmet`, rate limiting, input key sanitization, and metadata redaction in audit logs) verified against OWASP Top 10 controls.
+
+---
+
+## Week 8 - Final Capstone Release (v1.0.0), Docker & CI/CD
+
+- Full-Stack Dockerization: Multi-stage Dockerfiles for server and client (Nginx SPA + /api proxy) wired with MongoDB 7 in ops-portal/docker-compose.yml.
+- Automated CI/CD: Added .github/workflows/ci.yml to run TypeScript builds, all 8 Jest integration suites, and Vite production builds automatically.
+- Deployment Runbook: Documented container and cloud deployment steps in ops-portal/docs/deployment.md.
+- Capstone E2E Suite: Added ops-portal/server/tests/capstone-e2e.test.ts covering the complete 8-week lifecycle from CSV onboarding to public certificate verification and audit logging.

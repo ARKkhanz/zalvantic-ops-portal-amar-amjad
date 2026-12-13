@@ -1,3 +1,4 @@
+﻿import mongoose from 'mongoose';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
@@ -42,10 +43,16 @@ app.use(sanitizeInputMiddleware);
 app.use('/api', apiRateLimiter);
 
 app.get('/api/health', (_req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
   res.status(200).json({
     status: 'ok',
+    service: 'zalvantic-ops-portal-api',
+    version: '1.0.0',
+    database: dbReady ? 'connected' : 'disconnected',
+    uptimeSeconds: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),
   });
+});
 });
 
 app.use('/api/auth', authRouter);
