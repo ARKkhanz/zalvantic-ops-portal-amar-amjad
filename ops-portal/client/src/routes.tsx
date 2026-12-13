@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { CohortsPage } from './pages/CohortsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { InternsPage } from './pages/InternsPage';
 import { LoginPage } from './pages/LoginPage';
@@ -16,6 +17,7 @@ export function AppRoutes() {
       </Route>
       <Route element={<ProtectedRoute allowedRoles={['admin', 'reviewer']} />}>
         <Route path="/interns" element={<InternsPage />} />
+        <Route path="/cohorts" element={<CohortsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>

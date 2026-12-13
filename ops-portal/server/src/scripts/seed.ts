@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import { Cohort, CohortStatus } from '../models/Cohort';
 import { Intern, InternStatus } from '../models/Intern';
 import { User, UserRole } from '../models/User';
 
@@ -63,6 +64,26 @@ const SEED_USERS: SeedUserSpec[] = [
   },
 ];
 
+const SEED_COHORTS: Array<{
+  name: string;
+  startDate: Date;
+  domains: string[];
+  status: CohortStatus;
+}> = [
+  {
+    name: 'Cohort 2026-Q1',
+    startDate: new Date('2026-01-15'),
+    domains: ['MERN / MEAN Stack', 'AI / ML', 'UI/UX Design', 'DevOps'],
+    status: 'active',
+  },
+  {
+    name: 'Cohort 2026-Q4',
+    startDate: new Date('2026-10-01'),
+    domains: ['MERN / MEAN Stack', 'AI / ML', 'UI/UX Design'],
+    status: 'upcoming',
+  },
+];
+
 async function runSeed(): Promise<void> {
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) {
@@ -71,6 +92,18 @@ async function runSeed(): Promise<void> {
 
   await mongoose.connect(mongoUri);
   console.log('Connected to MongoDB for seeding');
+
+  const cohortMap = new Map<string, mongoose.Types.ObjectId>();
+  for (const cohortSpec of SEED_COHORTS) {
+    let cohortDoc = await Cohort.findOne({ name: cohortSpec.name });
+    if (!cohortDoc) {
+      cohortDoc = await Cohort.create(cohortSpec);
+      console.log(`Created cohort: ${cohortSpec.name}`);
+    } else {
+      console.log(`Skipped existing cohort: ${cohortSpec.name}`);
+    }
+    cohortMap.set(cohortDoc.name, cohortDoc._id);
+  }
 
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, SALT_ROUNDS);
 
@@ -90,11 +123,13 @@ async function runSeed(): Promise<void> {
 
     if (spec.internProfile) {
       const existingIntern = await Intern.findOne({ user: user._id });
+      const linkedCohortId = cohortMap.get(spec.internProfile.cohort) ?? null;
       if (!existingIntern) {
         await Intern.create({
           user: user._id,
           domain: spec.internProfile.domain,
           cohort: spec.internProfile.cohort,
+          cohortId: linkedCohortId,
           status: spec.internProfile.status,
         });
         console.log(`  Created intern profile for ${spec.email} (${spec.internProfile.domain})`);

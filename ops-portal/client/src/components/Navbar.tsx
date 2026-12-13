@@ -37,12 +37,20 @@ export function Navbar({ extraActions }: NavbarProps) {
             Dashboard
           </NavLink>
           {canViewInterns && (
-            <NavLink
-              to="/interns"
-              className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
-            >
-              Interns Directory
-            </NavLink>
+            <>
+              <NavLink
+                to="/interns"
+                className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
+              >
+                Interns Directory
+              </NavLink>
+              <NavLink
+                to="/cohorts"
+                className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
+              >
+                Cohorts &amp; Domains
+              </NavLink>
+            </>
           )}
         </nav>
 

@@ -22,6 +22,10 @@ export interface InternRecord {
   id: string;
   user: InternUserSummary;
   cohort: string;
+  cohortId?: {
+    id: string;
+    name: string;
+  } | null;
   domain: string;
   status: InternStatus;
   createdAt: string;
@@ -34,6 +38,7 @@ export interface CreateInternPayload {
   password?: string;
   domain: string;
   cohort?: string;
+  cohortId?: string;
   status?: InternStatus;
 }
 
@@ -41,7 +46,31 @@ export interface UpdateInternPayload {
   name?: string;
   domain?: string;
   cohort?: string;
+  cohortId?: string;
   status?: InternStatus;
+}
+
+export interface PaginationMeta {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface CsvImportErrorRow {
+  row: number;
+  email: string;
+  reason: string;
+}
+
+export interface CsvImportReport {
+  summary: {
+    totalRows: number;
+    importedCount: number;
+    failedCount: number;
+  };
+  imported: InternRecord[];
+  errors: CsvImportErrorRow[];
 }
 
 async function authorizedRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -75,22 +104,62 @@ async function authorizedRequest<T>(path: string, init: RequestInit = {}): Promi
   return parseJsonResponse<T>(response);
 }
 
-export async function getInterns(
-  search?: string,
-  status?: InternStatus | ''
-): Promise<{ interns: InternRecord[]; total: number }> {
-  const params = new URLSearchParams();
-  if (search && search.trim()) {
-    params.set('search', search.trim());
+export async function getInterns(params?: {
+  search?: string;
+  status?: InternStatus | '';
+  cohort?: string;
+  domain?: string;
+  page?: number;
+  limit?: number;
+}): Promise<{ interns: InternRecord[]; total: number; pagination: PaginationMeta }> {
+  const query = new URLSearchParams();
+  if (params?.search?.trim()) {
+    query.set('search', params.search.trim());
   }
-  if (status) {
-    params.set('status', status);
+  if (params?.status) {
+    query.set('status', params.status);
+  }
+  if (params?.cohort?.trim()) {
+    query.set('cohort', params.cohort.trim());
+  }
+  if (params?.domain?.trim()) {
+    query.set('domain', params.domain.trim());
+  }
+  if (params?.page) {
+    query.set('page', String(params.page));
+  }
+  if (params?.limit) {
+    query.set('limit', String(params.limit));
   }
 
-  const query = params.toString();
-  return authorizedRequest<{ interns: InternRecord[]; total: number }>(
-    `/interns${query ? `?${query}` : ''}`
-  );
+  const qs = query.toString();
+  return authorizedRequest<{
+    interns: InternRecord[];
+    total: number;
+    pagination: PaginationMeta;
+  }>(`/interns${qs ? `?${qs}` : ''}`);
+}
+
+export async function importInternsCsv(
+  file: File,
+  cohortId?: string
+): Promise<CsvImportReport> {
+  const formData = new FormData();
+  formData.append('file', file);
+  if (cohortId) {
+    formData.append('cohortId', cohortId);
+  }
+
+  const accessToken = localStorage.getItem(ACCESS_TOKEN_KEY);
+  const response = await fetch(`${API_BASE_URL}/interns/import`, {
+    method: 'POST',
+    headers: {
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    },
+    body: formData,
+  });
+
+  return parseJsonResponse<CsvImportReport>(response);
 }
 
 export async function getMyInternProfile(): Promise<{ intern: InternRecord }> {
