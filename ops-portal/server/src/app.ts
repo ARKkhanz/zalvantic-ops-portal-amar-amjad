@@ -5,6 +5,7 @@ import { errorMiddleware, notFoundHandler } from './middleware/error.middleware'
 import authRouter from './routes/auth.routes';
 import cohortRouter from './routes/cohort.routes';
 import internRouter from './routes/intern.routes';
+import reviewRouter from './routes/review.routes';
 import submissionRouter from './routes/submission.routes';
 import taskRouter from './routes/task.routes';
 
@@ -31,6 +32,7 @@ app.use('/api/interns', internRouter);
 app.use('/api/cohorts', cohortRouter);
 app.use('/api/tasks', taskRouter);
 app.use('/api/submissions', submissionRouter);
+app.use('/api/reviews', reviewRouter);
 
 app.use(notFoundHandler);
 app.use(errorMiddleware);
