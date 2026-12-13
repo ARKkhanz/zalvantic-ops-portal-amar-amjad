@@ -50,8 +50,8 @@ export async function processScheduledTasks(
 
     for (const intern of activeInterns) {
       const userObj = intern.user as unknown as { name?: string; email?: string } | null;
-      const email = userObj?.email || intern.email;
-      const name = userObj?.name || intern.name;
+      const email = userObj?.email;
+      const name = userObj?.name || 'Intern';
       if (email) {
         const sent = await sendTaskReleasedEmail({
           to: email,

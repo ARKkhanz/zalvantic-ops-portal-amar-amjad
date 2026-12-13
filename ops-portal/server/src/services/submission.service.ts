@@ -5,6 +5,7 @@ import { IIntern, Intern } from '../models/Intern';
 import { ISubmission, Submission, SubmissionStatus } from '../models/Submission';
 import { ITask, Task } from '../models/Task';
 import { IUser } from '../models/User';
+import { recordAuditLog } from './audit.service';
 import { objectIdSchema } from './intern.service';
 
 export const submissionStatusSchema = z.enum([
@@ -185,6 +186,20 @@ export async function submitToTask(
     existing.status = status;
     await existing.save();
 
+    await recordAuditLog({
+      actor: userId,
+      actorRole: 'intern',
+      action: 'SUBMISSION_CREATED',
+      entityType: 'Submission',
+      entityId: existing._id.toString(),
+      metadata: {
+        taskId: task._id.toString(),
+        internId: intern._id.toString(),
+        isLate,
+        isResubmission: true,
+      },
+    });
+
     const populated = await existing.populate([
       { path: 'task', select: 'weekNumber title domain dueAt releaseAt' },
       {
@@ -205,6 +220,20 @@ export async function submitToTask(
     submittedAt: now,
     isLate,
     status,
+  });
+
+  await recordAuditLog({
+    actor: userId,
+    actorRole: 'intern',
+    action: 'SUBMISSION_CREATED',
+    entityType: 'Submission',
+    entityId: created._id.toString(),
+    metadata: {
+      taskId: task._id.toString(),
+      internId: intern._id.toString(),
+      isLate,
+      isResubmission: false,
+    },
   });
 
   const populated = await created.populate([
