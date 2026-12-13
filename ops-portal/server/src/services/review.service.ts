@@ -7,6 +7,8 @@ import { ISubmission, Submission } from '../models/Submission';
 import { ITask, Task } from '../models/Task';
 import { IUser, User, UserRole } from '../models/User';
 import { checkAndIssueCertificate } from './certificate.service';
+import { recordAuditLog } from './audit.service';
+import { sendReviewCompletedEmail } from './email.service';
 import { objectIdSchema } from './intern.service';
 
 const scoreCriterionSchema = z.coerce
@@ -211,6 +213,38 @@ export async function submitReview(
       ],
     },
   ]);
+
+  const populatedSub = populated.submission as unknown as ISubmission;
+  const populatedTask = isPopulatedTask(populatedSub?.task) ? populatedSub.task : null;
+  const populatedIntern = isPopulatedIntern(populatedSub?.intern) ? populatedSub.intern : null;
+  const internUser = populatedIntern && isPopulatedUser(populatedIntern.user) ? populatedIntern.user : null;
+
+  await recordAuditLog({
+    actor: populated.reviewer ? String((populated.reviewer as IUser)._id || populated.reviewer) : null,
+    actorRole: 'reviewer',
+    action: 'REVIEW_SUBMITTED',
+    entityType: 'Review',
+    entityId: populated._id.toString(),
+    metadata: {
+      submissionId: submission._id.toString(),
+      outcome: populated.outcome,
+      totalScore: populated.scores.totalScore,
+      isUpdate,
+    },
+  });
+
+  const internEmail = internUser?.email;
+  if (internEmail && populatedTask) {
+    await sendReviewCompletedEmail({
+      to: internEmail,
+      internName: internUser?.name || 'Intern',
+      weekNumber: populatedTask.weekNumber,
+      taskTitle: populatedTask.title,
+      outcome: populated.outcome,
+      totalScore: populated.scores.totalScore,
+      feedback: populated.feedback,
+    });
+  }
 
   return {
     review: {

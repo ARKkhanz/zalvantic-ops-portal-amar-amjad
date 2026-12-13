@@ -13,6 +13,9 @@ export interface ITask extends Document {
   dueAt: Date;
   latePolicy: LatePolicy;
   gracePeriodHours: number;
+  isReleased?: boolean;
+  releasedNotifiedAt?: Date | null;
+  closedAt?: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -63,6 +66,18 @@ const taskSchema = new Schema<ITask>(
       type: Number,
       default: 0,
       min: [0, 'Grace period hours cannot be negative'],
+    },
+    isReleased: {
+      type: Boolean,
+      default: false,
+    },
+    releasedNotifiedAt: {
+      type: Date,
+      default: null,
+    },
+    closedAt: {
+      type: Date,
+      default: null,
     },
   },
   {

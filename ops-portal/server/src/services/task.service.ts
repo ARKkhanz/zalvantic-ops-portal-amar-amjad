@@ -4,6 +4,7 @@ import { Cohort, CohortStatus, ICohort } from '../models/Cohort';
 import { Intern } from '../models/Intern';
 import { ITask, LatePolicy, Task } from '../models/Task';
 import { UserRole } from '../models/User';
+import { recordAuditLog } from './audit.service';
 import { objectIdSchema } from './intern.service';
 
 export const latePolicySchema = z.enum(['allow_late', 'block_late']);
@@ -138,6 +139,7 @@ export async function createTask(input: CreateTaskInput): Promise<{ task: TaskDT
     );
   }
 
+  const isAlreadyReleased = input.releaseAt <= new Date();
   const created = await Task.create({
     cohort: cohort._id,
     domain: canonicalDomain,
@@ -148,6 +150,21 @@ export async function createTask(input: CreateTaskInput): Promise<{ task: TaskDT
     dueAt: input.dueAt,
     latePolicy: input.latePolicy,
     gracePeriodHours: input.gracePeriodHours,
+    isReleased: isAlreadyReleased,
+  });
+
+  await recordAuditLog({
+    actor: null,
+    actorRole: 'admin',
+    action: 'TASK_CREATED',
+    entityType: 'Task',
+    entityId: created._id.toString(),
+    metadata: {
+      cohort: cohort.name,
+      domain: canonicalDomain,
+      weekNumber: input.weekNumber,
+      title: input.title,
+    },
   });
 
   const populated = await created.populate('cohort', 'name startDate domains status');

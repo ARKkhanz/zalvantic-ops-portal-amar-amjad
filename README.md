@@ -116,3 +116,16 @@ Alex Rivera,alex.rivera@example.com,MERN / MEAN Stack,Cohort 2026-Q1,active
 - **Server-Side RBAC as Source of Truth**: Hiding UI buttons and redirecting routes in React improves UX, but real security requires `requireRole(...allowedRoles)` on the Express router plus ownership checks (`intern.user._id === req.user.userId`) on `GET /api/interns/:id`.
 - **Express Route Ordering (`/me` before `/:id`)**: Registering `/api/interns/me` ahead of `/api/interns/:id` ensures Express does not try to validate `"me"` as a 24-character MongoDB ObjectId.
 - **Cross-Collection Search**: Supporting `?search=<term>` across populated user fields (`name`, `email`) and `Intern` fields (`domain`, `cohort`, `status`) via escaped regex matching keeps filtering fast and predictable without adding full-text index complexity prematurely.
+
+---
+
+## Week 7 — Automation, Email Notifications & Security Hardening
+
+- **Automated Task Scheduler (`node-cron`)**: Idempotent background job (`processScheduledTasks`) auto-releases weekly tasks on schedule, notifies active interns, and auto-closes expired `block_late` tasks.
+- **Email Notifications (`nodemailer`)**: Sends transactional emails for weekly task releases, completed reviews, and issued certificates (supports SMTP, Ethereal test accounts, and deterministic JSON outbox in tests).
+- **Security Hardening**: Configured strict `helmet` security headers, `express-rate-limit` on authentication and API endpoints, recursive NoSQL operator injection sanitization, and an OWASP Top 10 audit ([`ops-portal/docs/security-checklist.md`](ops-portal/docs/security-checklist.md)).
+- **Audit Logging**: Admin-only `GET /api/audit-logs` endpoint and `/audit-logs` UI page tracking authentication, intern management, task lifecycles, reviews, and certificate issuances.
+
+### Week 7 Learning Log
+- Designed an idempotent `processScheduledTasks(referenceDate)` service decoupled from `node-cron` so an entire 8-week cohort lifecycle can be simulated deterministically in Jest integration tests without sleeping or mocking system timers.
+- Layered defense-in-depth protections (`helmet`, rate limiting, input key sanitization, and metadata redaction in audit logs) verified against OWASP Top 10 controls.

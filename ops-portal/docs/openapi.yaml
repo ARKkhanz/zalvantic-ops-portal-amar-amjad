@@ -11153,3 +11153,33 @@ paths:
       responses:
         '200':
           description: List of issued certificates
+
+  /api/audit-logs:
+    get:
+      summary: List paginated security and lifecycle audit logs (Admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+        - in: query
+          name: action
+          schema:
+            type: string
+        - in: query
+          name: entityType
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated audit log records
+        '403':
+          description: Forbidden (non-admin role)
