@@ -158,3 +158,21 @@ Defined in `ops-portal/server/src/models/Intern.ts`:
    - Uses `pdfkit` and `qrcode` to render a landscape A4 completion certificate embedding a QR code pointing to `/verify/:code`.
 4. **Public Verification (`GET /api/certificates/verify/:code` & `/verify/:code`)**:
    - Unauthenticated endpoint returning `{ valid: true, certificate }` (`200`) or `{ valid: false, message: 'Certificate not found' }` (`404`).
+
+---
+
+## Week 7 — Automation, Notifications, Security Hardening & Audit Logs
+
+### Scheduled Automation (`node-cron` + `scheduler.service.ts`)
+- **`processScheduledTasks(referenceDate)`**: Runs every 5 minutes via `node-cron` (disabled in `NODE_ENV=test` or when `ENABLE_CRON=false`).
+  - Automatically releases tasks where `releaseAt <= referenceDate` and `releasedNotifiedAt == null`, sets `isReleased = true`, records `TASK_AUTO_RELEASED`, and emails active interns in the matching cohort & domain.
+  - Automatically closes tasks where `dueAt < referenceDate` and `latePolicy === 'block_late'`, sets `closedAt`, and records `TASK_DEADLINE_CLOSED`.
+
+### Transactional Email Notifications (`nodemailer`)
+- Supports SMTP (`SMTP_HOST` / `SMTP_USER` / `SMTP_PASS`), Ethereal preview mode (`SMTP_USE_ETHEREAL=true`), and an in-memory JSON outbox in test mode (`getSentEmails()`).
+- Sends notifications on **Task Release**, **Review Completion**, and **Certificate Issuance**.
+
+### Security Hardening & Audit Trail
+- **Headers & Payloads**: Strict `helmet()` CSP, `X-Frame-Options: DENY`, `nosniff`, `1mb` JSON payload limit, and recursive NoSQL operator (`$` / `.`) sanitization middleware.
+- **Rate Limiting**: `authRateLimiter` on `/api/auth/login` and `/api/auth/register` + `apiRateLimiter` on `/api`.
+- **Audit Logs**: `AuditLog` collection + `GET /api/audit-logs` (Admin-only) + `/audit-logs` UI viewer.
