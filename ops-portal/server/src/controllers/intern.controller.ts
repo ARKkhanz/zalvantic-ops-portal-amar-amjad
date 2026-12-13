@@ -6,6 +6,7 @@ import {
   deleteIntern,
   getInternById,
   getMyInternProfile,
+  importInternsFromCsv,
   listInterns,
   listInternsQuerySchema,
   objectIdSchema,
@@ -78,6 +79,30 @@ export async function remove(req: Request, res: Response, next: NextFunction): P
   try {
     const id = objectIdSchema.parse(req.params.id);
     const result = await deleteIntern(id);
+    res.status(200).json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function importCsv(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    if (!req.file) {
+      throw new AppError(400, 'CSV file is required (field name: "file")');
+    }
+
+    const fallbackCohortId =
+      typeof req.body?.cohortId === 'string'
+        ? req.body.cohortId
+        : typeof req.query?.cohortId === 'string'
+          ? req.query.cohortId
+          : undefined;
+
+    const result = await importInternsFromCsv(req.file.buffer, fallbackCohortId);
     res.status(200).json(result);
   } catch (err) {
     next(err);
