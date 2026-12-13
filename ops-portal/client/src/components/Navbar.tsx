@@ -42,8 +42,22 @@ export function Navbar({ extraActions }: NavbarProps) {
           >
             Tasks &amp; Submissions
           </NavLink>
+          {user.role === 'intern' && (
+            <NavLink
+              to="/timeline"
+              className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
+            >
+              My Timeline
+            </NavLink>
+          )}
           {canViewInterns && (
             <>
+              <NavLink
+                to="/reviews"
+                className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
+              >
+                Review Queue
+              </NavLink>
               <NavLink
                 to="/interns"
                 className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}

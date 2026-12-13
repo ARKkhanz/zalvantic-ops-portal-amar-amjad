@@ -102,7 +102,9 @@ name,email,domain,cohort,status
 Alex Rivera,alex.rivera@example.com,MERN / MEAN Stack,Cohort 2026-Q1,active
 ```
 
-## Week 4 Learning Log
+## Week 5 Learning Log
+- **Atomic Status Transitions**: Updating `Submission.status` to `'approved'` or `'changes_requested'` alongside persisting the `Review` rubric ensures the pending review queue (`/api/reviews/queue`) and intern timeline (`/api/interns/me/timeline`) stay in sync.
+- **Domain-Scoped Reviewer RBAC**: Enforcing `User.domains[]` on both queue queries and review mutations guarantees reviewers only grade submissions within their assigned domains while admins retain global visibility.
 - **Server-Side Release & Deadline Gates**: Enforcing `now < task.releaseAt` (`403 Forbidden`) and `now > task.dueAt` (`allow_late` -> `isLate: true`, `block_late` -> `403 Forbidden`) on the Express API prevents client-side clock manipulation or premature submissions to future weeks.
 - **Scoped Visibility**: Automatically scoping `GET /api/tasks` to the authenticated intern's `cohort` and `domain` (and filtering out unreleased tasks) ensures interns only see relevant, active assignments.
 - **Server-Side RBAC as Source of Truth**: Hiding UI buttons and redirecting routes in React improves UX, but real security requires `requireRole(...allowedRoles)` on the Express router plus ownership checks (`intern.user._id === req.user.userId`) on `GET /api/interns/:id`.

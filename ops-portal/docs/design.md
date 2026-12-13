@@ -134,3 +134,14 @@ Defined in `ops-portal/server/src/models/Intern.ts`:
 2. **Submission Model (`ops-portal/server/src/models/Submission.ts`)**:
    - Compound unique index `{ task: 1, intern: 1 }` supporting clean resubmission before approval.
    - Server computes `isLate = submittedAt > task.dueAt` and sets `status` (`'submitted'` or `'late'`), reserving `'approved'` and `'changes_requested'` for Week 5 reviews.
+
+---
+
+## 9. Week 5: Reviews, Rubric Grading & Intern Timeline
+1. **Review Model (`ops-portal/server/src/models/Review.ts`)**:
+   - `submission` (`ObjectId`, unique), `reviewer` (`ObjectId`), `scores` (`codeQuality`, `completeness`, `documentation`, `timeliness`, each `0–10`, plus server-computed `totalScore` `0–40`), `outcome` (`'approved' | 'changes_requested'`), `feedback` (min 10 chars), `reviewedAt`.
+   - Submitting a review atomically updates `Submission.status` to `'approved'` or `'changes_requested'`.
+2. **Reviewer Domain Scoping**:
+   - `User.domains[]` optionally scopes `reviewer` users to specific domains (`403 Forbidden` if accessing another domain); `admin` users have unrestricted access.
+3. **Intern Progress Timeline (`GET /api/interns/me/timeline`)**:
+   - Aggregates all released tasks for the intern's cohort/domain with their submissions, rubric scores, reviewer feedback, and summary metrics (`averageScore`, `approvedCount`).

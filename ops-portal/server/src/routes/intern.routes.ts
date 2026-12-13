@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import multer from 'multer';
+import { internTimeline, myTimeline } from '../controllers/review.controller';
 import {
   create,
   getOne,
@@ -37,10 +38,12 @@ const internRouter = Router();
 
 internRouter.use(authMiddleware);
 
+internRouter.get('/me/timeline', myTimeline);
 internRouter.get('/me', me);
 internRouter.post('/import', requireRole('admin'), upload.single('file'), importCsv);
 internRouter.post('/', requireRole('admin'), create);
 internRouter.get('/', requireRole('admin', 'reviewer'), list);
+internRouter.get('/:id/timeline', requireRole('admin', 'reviewer', 'intern'), internTimeline);
 internRouter.get('/:id', requireRole('admin', 'reviewer', 'intern'), getOne);
 internRouter.patch('/:id', requireRole('admin'), update);
 internRouter.delete('/:id', requireRole('admin'), remove);

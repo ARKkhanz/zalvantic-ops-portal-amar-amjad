@@ -33,6 +33,7 @@ const SEED_USERS: SeedUserSpec[] = [
     name: 'Jordan Lee',
     email: 'reviewer@example.com',
     role: 'reviewer',
+    domains: ['MERN / MEAN Stack', 'AI / ML'],
   },
   {
     name: 'Maya Lin',
