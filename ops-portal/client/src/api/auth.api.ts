@@ -37,9 +37,14 @@ export class ApiError extends Error {
   }
 }
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+export const ACCESS_TOKEN_KEY = 'zalvantic_access_token';
+export const REFRESH_TOKEN_KEY = 'zalvantic_refresh_token';
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(
+  /\/+$/,
+  ''
+);
 
-async function parseJsonResponse<T>(response: Response): Promise<T> {
+export async function parseJsonResponse<T>(response: Response): Promise<T> {
   const data = (await response.json().catch(() => ({}))) as {
     message?: string;
     details?: Record<string, string[]>;
