@@ -163,14 +163,16 @@ describe('Week 7 Automation, Email Notifications, Security Hardening & Audit Log
 
       // 3. Reviewer approves submission
       const reviewRes = await request(app)
-        .post(`/api/submissions/${submissionId}/review`)
+        .post(`/api/reviews`)
         .set('Authorization', `Bearer ${reviewerToken}`)
         .send({
           scores: {
-            codeQuality: 23,
-            completeness: 24,
-            documentation: 22,
-            onTime: 24,
+            submissionId,
+          scores: {
+            codeQuality: 9,
+            completeness: 9,
+            documentation: 8,
+            timeliness: 10,
           },
           outcome: 'approved',
           feedback: `Solid work on Week ${week}!`,
