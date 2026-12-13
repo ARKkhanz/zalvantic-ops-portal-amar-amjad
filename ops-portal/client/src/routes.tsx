@@ -5,6 +5,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { InternsPage } from './pages/InternsPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { TasksPage } from './pages/TasksPage';
 
 export function AppRoutes() {
   return (
@@ -14,6 +15,7 @@ export function AppRoutes() {
       <Route path="/register" element={<RegisterPage />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/tasks" element={<TasksPage />} />
       </Route>
       <Route element={<ProtectedRoute allowedRoles={['admin', 'reviewer']} />}>
         <Route path="/interns" element={<InternsPage />} />
