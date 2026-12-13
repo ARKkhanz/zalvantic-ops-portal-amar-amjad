@@ -180,7 +180,7 @@ describe('Week 8 Capstone End-to-End Lifecycle Verification', () => {
     expect(myCertRes.status).toBe(200);
     expect(myCertRes.body.issued).toBe(true);
     const certCode = myCertRes.body.certificate.code;
-    expect(certCode).toMatch(/^CERT-\d{4}-[A-Z0-9]{6}$/);
+    expect(certCode).toMatch(/^[a-f0-9]{48}$/);
 
     const pdfRes = await request(app)
       .get(`/api/certificates/${certCode}/pdf`)
