@@ -145,17 +145,16 @@ Alex Rivera,alex.rivera@example.com,MERN / MEAN Stack,Cohort 2026-Q1,active
 
 | Week | Branch | Pull Request | Status |
 | :--- | :--- | :--- | :--- |
-| **Week 1** | week-1-skeleton-and-auth | [Week 1: Set up the project and log in](https://github.com/amar-amjad/zalvantic-ops-portal-amar-amjad/pull/1) | Merged |
-| **Week 2** | week-2-interns-crud-and-roles | [Week 2: Add roles and the first real data](https://github.com/amar-amjad/zalvantic-ops-portal-amar-amjad/pull/2) | Merged |
-| **Week 3** | week-3-cohorts-and-import | [Week 3: Organise people into cohorts and domains](https://github.com/amar-amjad/zalvantic-ops-portal-amar-amjad/pull/3) | Merged |
-| **Week 4** | week-4-tasks-and-submissions | [Week 4: Weekly tasks and submissions](https://github.com/amar-amjad/zalvantic-ops-portal-amar-amjad/pull/4) | Merged |
-| **Week 5** | week-5-reviews-and-feedback | [Week 5: Close the loop with reviews](https://github.com/amar-amjad/zalvantic-ops-portal-amar-amjad/pull/5) | Merged |
-| **Week 6** | week-6-certificates-and-verification | [Week 6: Prove a certificate is real](https://github.com/amar-amjad/zalvantic-ops-portal-amar-amjad/pull/6) | Merged |
-| **Week 7** | week-7-automation-notifications-security | [Week 7: Automate and harden](https://github.com/amar-amjad/zalvantic-ops-portal-amar-amjad/pull/7) | Merged |
-| **Week 8** | week-8-tests-deploy-docs | [Week 8: Make it shippable](https://github.com/amar-amjad/zalvantic-ops-portal-amar-amjad/pull/8) | Merged (1.0.0) |
+| **Week 1** | week-1-skeleton-and-auth | [Week 1: Set up the project and log in](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/1) | Merged |
+| **Week 2** | week-2-interns-crud-and-roles | [Week 2: Add roles and the first real data](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/2) | Merged |
+| **Week 3** | week-3-cohorts-and-import | [Week 3: Organise people into cohorts and domains](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/3) | Merged |
+| **Week 4** | week-4-tasks-and-submissions | [Week 4: Weekly tasks and submissions](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/4) | Merged |
+| **Week 5** | week-5-reviews-and-feedback | [Week 5: Close the loop with reviews](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/5) | Merged |
+| **Week 6** | week-6-certificates-and-verification | [Week 6: Prove a certificate is real](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/6) | Merged |
+| **Week 7** | week-7-automation-notifications-security | [Week 7: Automate and harden](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/7) | Merged |
+| **Week 8** | week-8-tests-deploy-docs | [Week 8: Make it shippable](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/8) | Merged (`v1.0.0`) |
 
 ## Consolidated Learning Log & Reflection
-- **What I tried & worked:** Enforcing RBAC at the Express middleware layer (uthMiddleware + equireRole), validating CSV uploads row-by-row with csv-parse and zod, automating weekly task release/closure via 
-ode-cron, generating verifiable PDF/QR certificates (pdfkit + qrcode), and testing every layer with Jest, Supertest, and Playwright.
+- **What I tried & worked:** Enforcing RBAC at the Express middleware layer (`authMiddleware` + `requireRole`), validating CSV uploads row-by-row with `csv-parse` and `zod`, automating weekly task release/closure via `node-cron`, generating verifiable PDF/QR certificates (`pdfkit` + `qrcode`), and testing every layer with Jest, Supertest, and Playwright.
 - **What failed & how I fixed it:** Resolved CORS/rate-limit thresholds during simulated multi-week test runs, aligned certificate code verification formats, and standardized multi-stage Docker Nginx reverse-proxy routing (/api -> server:5000).
 - **Credits:** Built by **Amar Amjad** as part of the **Zalvantic Internship Programme** (MERN / MEAN Stack).
