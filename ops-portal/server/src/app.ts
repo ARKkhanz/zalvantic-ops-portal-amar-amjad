@@ -3,6 +3,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { errorMiddleware, notFoundHandler } from './middleware/error.middleware';
 import authRouter from './routes/auth.routes';
+import cohortRouter from './routes/cohort.routes';
 import internRouter from './routes/intern.routes';
 
 const app = express();
@@ -25,6 +26,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRouter);
 app.use('/api/interns', internRouter);
+app.use('/api/cohorts', cohortRouter);
 
 app.use(notFoundHandler);
 app.use(errorMiddleware);

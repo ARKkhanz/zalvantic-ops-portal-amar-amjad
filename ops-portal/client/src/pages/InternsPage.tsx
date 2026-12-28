@@ -1,5 +1,6 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { ApiError } from '../api/auth.api';
+import { CohortRecord, getCohorts } from '../api/cohorts.api';
 import {
   createIntern,
   deleteIntern,
@@ -8,6 +9,7 @@ import {
   InternStatus,
   updateIntern,
 } from '../api/interns.api';
+import { CsvImportModal } from '../components/CsvImportModal';
 import { Navbar } from '../components/Navbar';
 import { useAuth } from '../hooks/useAuth';
 
@@ -18,20 +20,30 @@ export function InternsPage() {
   const isAdmin = user?.role === 'admin';
 
   const [interns, setInterns] = useState<InternRecord[]>([]);
+  const [cohorts, setCohorts] = useState<CohortRecord[]>([]);
   const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [totalPages, setTotalPages] = useState(1);
+
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [cohortFilter, setCohortFilter] = useState('');
+  const [domainFilter, setDomainFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState<InternStatus | ''>('');
   const [isLoading, setIsLoading] = useState(true);
   const [pageError, setPageError] = useState<string | null>(null);
+
+  // CSV Import Modal
+  const [showImportModal, setShowImportModal] = useState(false);
 
   // Create Modal State
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [createName, setCreateName] = useState('');
   const [createEmail, setCreateEmail] = useState('');
   const [createPassword, setCreatePassword] = useState('');
+  const [createCohortId, setCreateCohortId] = useState('');
   const [createDomain, setCreateDomain] = useState('');
-  const [createCohort, setCreateCohort] = useState('Cohort 2026-Q1');
   const [createStatus, setCreateStatus] = useState<InternStatus>('active');
   const [createError, setCreateError] = useState<string | null>(null);
   const [isCreating, setIsCreating] = useState(false);
@@ -39,8 +51,8 @@ export function InternsPage() {
   // Edit Modal State
   const [editingIntern, setEditingIntern] = useState<InternRecord | null>(null);
   const [editName, setEditName] = useState('');
+  const [editCohortId, setEditCohortId] = useState('');
   const [editDomain, setEditDomain] = useState('');
-  const [editCohort, setEditCohort] = useState('');
   const [editStatus, setEditStatus] = useState<InternStatus>('active');
   const [editError, setEditError] = useState<string | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -53,17 +65,58 @@ export function InternsPage() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedSearch(searchInput);
+      setPage(1);
     }, 250);
     return () => window.clearTimeout(timer);
   }, [searchInput]);
+
+  useEffect(() => {
+    const loadCohorts = async () => {
+      try {
+        const data = await getCohorts({ page: 1, limit: 100 });
+        setCohorts(data.cohorts);
+      } catch {
+        // Non-blocking: filters still work with text/loaded records
+      }
+    };
+    void loadCohorts();
+  }, []);
+
+  const allDomains = useMemo(() => {
+    const set = new Set<string>();
+    for (const c of cohorts) {
+      for (const d of c.domains) {
+        set.add(d);
+      }
+    }
+    return Array.from(set).sort();
+  }, [cohorts]);
+
+  const createCohortDomains = useMemo(() => {
+    const selected = cohorts.find((c) => c.id === createCohortId);
+    return selected ? selected.domains : allDomains;
+  }, [cohorts, createCohortId, allDomains]);
+
+  const editCohortDomains = useMemo(() => {
+    const selected = cohorts.find((c) => c.id === editCohortId);
+    return selected ? selected.domains : allDomains;
+  }, [cohorts, editCohortId, allDomains]);
 
   const loadInterns = useCallback(async () => {
     setIsLoading(true);
     setPageError(null);
     try {
-      const data = await getInterns(debouncedSearch, statusFilter);
+      const data = await getInterns({
+        search: debouncedSearch,
+        status: statusFilter,
+        cohort: cohortFilter,
+        domain: domainFilter,
+        page,
+        limit,
+      });
       setInterns(data.interns);
-      setTotal(data.total);
+      setTotal(data.pagination.total);
+      setTotalPages(data.pagination.totalPages);
     } catch (err) {
       if (err instanceof ApiError) {
         setPageError(err.message);
@@ -73,7 +126,7 @@ export function InternsPage() {
     } finally {
       setIsLoading(false);
     }
-  }, [debouncedSearch, statusFilter]);
+  }, [debouncedSearch, statusFilter, cohortFilter, domainFilter, page, limit]);
 
   useEffect(() => {
     void loadInterns();
@@ -91,11 +144,12 @@ export function InternsPage() {
   };
 
   const handleOpenCreate = () => {
+    const defaultCohort = cohorts[0];
     setCreateName('');
     setCreateEmail('');
     setCreatePassword('');
-    setCreateDomain('');
-    setCreateCohort('Cohort 2026-Q1');
+    setCreateCohortId(defaultCohort?.id ?? '');
+    setCreateDomain(defaultCohort?.domains[0] ?? '');
     setCreateStatus('active');
     setCreateError(null);
     setShowCreateModal(true);
@@ -129,7 +183,7 @@ export function InternsPage() {
         email: createEmail.trim(),
         ...(createPassword ? { password: createPassword } : {}),
         domain: createDomain.trim(),
-        cohort: createCohort.trim() || 'Unassigned',
+        ...(createCohortId ? { cohortId: createCohortId } : {}),
         status: createStatus,
       });
       setShowCreateModal(false);
@@ -144,8 +198,10 @@ export function InternsPage() {
   const handleOpenEdit = (intern: InternRecord) => {
     setEditingIntern(intern);
     setEditName(intern.user.name);
+    const matchedCohortId =
+      intern.cohortId?.id ?? cohorts.find((c) => c.name === intern.cohort)?.id ?? '';
+    setEditCohortId(matchedCohortId);
     setEditDomain(intern.domain);
-    setEditCohort(intern.cohort);
     setEditStatus(intern.status);
     setEditError(null);
   };
@@ -169,7 +225,7 @@ export function InternsPage() {
       await updateIntern(editingIntern.id, {
         name: editName.trim(),
         domain: editDomain.trim(),
-        cohort: editCohort.trim() || 'Unassigned',
+        ...(editCohortId ? { cohortId: editCohortId } : {}),
         status: editStatus,
       });
       setEditingIntern(null);
@@ -206,17 +262,26 @@ export function InternsPage() {
             <div>
               <h1 className="panel-title">Interns Directory</h1>
               <p className="auth-subtitle" style={{ marginBottom: 0, marginTop: '0.25rem' }}>
-                Showing {total} {total === 1 ? 'intern' : 'interns'}
+                Showing {interns.length} of {total} {total === 1 ? 'intern' : 'interns'}
               </p>
             </div>
             {isAdmin && (
-              <button
-                className="btn btn-primary-inline"
-                type="button"
-                onClick={handleOpenCreate}
-              >
-                + Add Intern
-              </button>
+              <div className="row-actions">
+                <button
+                  className="btn btn-secondary"
+                  type="button"
+                  onClick={() => setShowImportModal(true)}
+                >
+                  Import CSV
+                </button>
+                <button
+                  className="btn btn-primary-inline"
+                  type="button"
+                  onClick={handleOpenCreate}
+                >
+                  + Add Intern
+                </button>
+              </div>
             )}
           </div>
 
@@ -232,9 +297,44 @@ export function InternsPage() {
               />
               <select
                 className="form-input status-select"
+                aria-label="Filter by cohort"
+                value={cohortFilter}
+                onChange={(e) => {
+                  setCohortFilter(e.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="">All cohorts</option>
+                {cohorts.map((cohort) => (
+                  <option key={cohort.id} value={cohort.id}>
+                    {cohort.name}
+                  </option>
+                ))}
+              </select>
+              <select
+                className="form-input status-select"
+                aria-label="Filter by domain"
+                value={domainFilter}
+                onChange={(e) => {
+                  setDomainFilter(e.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="">All domains</option>
+                {allDomains.map((domain) => (
+                  <option key={domain} value={domain}>
+                    {domain}
+                  </option>
+                ))}
+              </select>
+              <select
+                className="form-input status-select"
                 aria-label="Filter by status"
                 value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value as InternStatus | '')}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value as InternStatus | '');
+                  setPage(1);
+                }}
               >
                 <option value="">All statuses</option>
                 {STATUS_OPTIONS.map((status) => (
@@ -257,65 +357,112 @@ export function InternsPage() {
           ) : interns.length === 0 ? (
             <div className="empty-state">No interns match your current search or filter.</div>
           ) : (
-            <div className="table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Domain</th>
-                    <th>Cohort</th>
-                    <th>Status</th>
-                    <th>Created</th>
-                    {isAdmin && <th>Actions</th>}
-                  </tr>
-                </thead>
-                <tbody>
-                  {interns.map((intern) => (
-                    <tr key={intern.id}>
-                      <td>
-                        <strong>{intern.user.name}</strong>
-                      </td>
-                      <td>{intern.user.email}</td>
-                      <td>{intern.domain}</td>
-                      <td>{intern.cohort}</td>
-                      <td>
-                        <span className={`status-badge status-${intern.status}`}>
-                          {intern.status}
-                        </span>
-                      </td>
-                      <td>{new Date(intern.createdAt).toLocaleDateString()}</td>
-                      {isAdmin && (
-                        <td>
-                          <div className="row-actions">
-                            <button
-                              className="btn btn-secondary btn-sm"
-                              type="button"
-                              onClick={() => handleOpenEdit(intern)}
-                            >
-                              Edit
-                            </button>
-                            <button
-                              className="btn btn-danger btn-sm"
-                              type="button"
-                              onClick={() => {
-                                setDeleteError(null);
-                                setDeletingIntern(intern);
-                              }}
-                            >
-                              Delete
-                            </button>
-                          </div>
-                        </td>
-                      )}
+            <>
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Domain</th>
+                      <th>Cohort</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                      {isAdmin && <th>Actions</th>}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {interns.map((intern) => (
+                      <tr key={intern.id}>
+                        <td>
+                          <strong>{intern.user.name}</strong>
+                        </td>
+                        <td>{intern.user.email}</td>
+                        <td>{intern.domain}</td>
+                        <td>{intern.cohort}</td>
+                        <td>
+                          <span className={`status-badge status-${intern.status}`}>
+                            {intern.status}
+                          </span>
+                        </td>
+                        <td>{new Date(intern.createdAt).toLocaleDateString()}</td>
+                        {isAdmin && (
+                          <td>
+                            <div className="row-actions">
+                              <button
+                                className="btn btn-secondary btn-sm"
+                                type="button"
+                                onClick={() => handleOpenEdit(intern)}
+                              >
+                                Edit
+                              </button>
+                              <button
+                                className="btn btn-danger btn-sm"
+                                type="button"
+                                onClick={() => {
+                                  setDeleteError(null);
+                                  setDeletingIntern(intern);
+                                }}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="pagination-bar">
+                <div>
+                  Page {page} of {totalPages}
+                </div>
+                <div className="pagination-controls">
+                  <select
+                    className="form-input btn-sm"
+                    aria-label="Page size"
+                    style={{ width: 'auto' }}
+                    value={limit}
+                    onChange={(e) => {
+                      setLimit(Number(e.target.value));
+                      setPage(1);
+                    }}
+                  >
+                    <option value={10}>10 / page</option>
+                    <option value={25}>25 / page</option>
+                    <option value={50}>50 / page</option>
+                  </select>
+                  <button
+                    className="btn btn-secondary btn-sm"
+                    type="button"
+                    disabled={page <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  >
+                    Previous
+                  </button>
+                  <button
+                    className="btn btn-secondary btn-sm"
+                    type="button"
+                    disabled={page >= totalPages}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            </>
           )}
         </section>
       </main>
+
+      {showImportModal && (
+        <CsvImportModal
+          onClose={() => setShowImportModal(false)}
+          onImported={() => loadInterns()}
+        />
+      )}
 
       {showCreateModal && (
         <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Add Intern">
@@ -376,32 +523,59 @@ export function InternsPage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label" htmlFor="create-domain">
-                  Domain
-                </label>
-                <input
-                  id="create-domain"
-                  className="form-input"
-                  type="text"
-                  placeholder="MERN / MEAN Stack"
-                  value={createDomain}
-                  onChange={(e) => setCreateDomain(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
                 <label className="form-label" htmlFor="create-cohort">
                   Cohort
                 </label>
-                <input
+                <select
                   id="create-cohort"
                   className="form-input"
-                  type="text"
-                  placeholder="Cohort 2026-Q1"
-                  value={createCohort}
-                  onChange={(e) => setCreateCohort(e.target.value)}
-                />
+                  value={createCohortId}
+                  onChange={(e) => {
+                    const nextCohortId = e.target.value;
+                    setCreateCohortId(nextCohortId);
+                    const found = cohorts.find((c) => c.id === nextCohortId);
+                    if (found && found.domains.length > 0) {
+                      setCreateDomain(found.domains[0]);
+                    }
+                  }}
+                >
+                  <option value="">Unassigned</option>
+                  {cohorts.map((cohort) => (
+                    <option key={cohort.id} value={cohort.id}>
+                      {cohort.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="create-domain">
+                  Domain
+                </label>
+                {createCohortDomains.length > 0 ? (
+                  <select
+                    id="create-domain"
+                    className="form-input"
+                    value={createDomain}
+                    onChange={(e) => setCreateDomain(e.target.value)}
+                  >
+                    {createCohortDomains.map((domain) => (
+                      <option key={domain} value={domain}>
+                        {domain}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id="create-domain"
+                    className="form-input"
+                    type="text"
+                    placeholder="MERN / MEAN Stack"
+                    value={createDomain}
+                    onChange={(e) => setCreateDomain(e.target.value)}
+                    required
+                  />
+                )}
               </div>
 
               <div className="form-group">
@@ -469,30 +643,58 @@ export function InternsPage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label" htmlFor="edit-domain">
-                  Domain
-                </label>
-                <input
-                  id="edit-domain"
-                  className="form-input"
-                  type="text"
-                  value={editDomain}
-                  onChange={(e) => setEditDomain(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
                 <label className="form-label" htmlFor="edit-cohort">
                   Cohort
                 </label>
-                <input
+                <select
                   id="edit-cohort"
                   className="form-input"
-                  type="text"
-                  value={editCohort}
-                  onChange={(e) => setEditCohort(e.target.value)}
-                />
+                  value={editCohortId}
+                  onChange={(e) => {
+                    const nextCohortId = e.target.value;
+                    setEditCohortId(nextCohortId);
+                    const found = cohorts.find((c) => c.id === nextCohortId);
+                    if (found && found.domains.length > 0 && !found.domains.includes(editDomain)) {
+                      setEditDomain(found.domains[0]);
+                    }
+                  }}
+                >
+                  <option value="">Unassigned</option>
+                  {cohorts.map((cohort) => (
+                    <option key={cohort.id} value={cohort.id}>
+                      {cohort.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="edit-domain">
+                  Domain
+                </label>
+                {editCohortDomains.length > 0 ? (
+                  <select
+                    id="edit-domain"
+                    className="form-input"
+                    value={editDomain}
+                    onChange={(e) => setEditDomain(e.target.value)}
+                  >
+                    {editCohortDomains.map((domain) => (
+                      <option key={domain} value={domain}>
+                        {domain}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id="edit-domain"
+                    className="form-input"
+                    type="text"
+                    value={editDomain}
+                    onChange={(e) => setEditDomain(e.target.value)}
+                    required
+                  />
+                )}
               </div>
 
               <div className="form-group">

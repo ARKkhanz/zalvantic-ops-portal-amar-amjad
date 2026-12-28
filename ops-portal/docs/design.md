@@ -106,3 +106,20 @@ Defined in `ops-portal/server/src/models/Intern.ts`:
 - `status`: `String`, enum `['active', 'inactive', 'completed', 'dropped']`, default `'active'`.
 - `timestamps`: `true` (`createdAt`, `updatedAt`).
 - `toJSON` transform: strips `__v`.
+
+---
+
+## 7. Week 3: Cohorts, Domains & CSV Bulk Import
+1. **Cohort Data Model (`ops-portal/server/src/models/Cohort.ts`)**:
+   - `name`: `String`, required, unique, trimmed (e.g., `'Cohort 2026-Q4'`).
+   - `startDate`: `Date`, required.
+   - `domains`: `[String]`, required, non-empty array of trimmed domain strings.
+   - `status`: `String`, enum `['upcoming', 'active', 'completed']`, default `'active'`.
+   - `Intern.cohortId` links optionally to `Cohort` (`ref: 'Cohort'`) while retaining `Intern.cohort` string compatibility.
+2. **CSV Bulk Import (`POST /api/interns/import`)**:
+   - Uses `multer` (`memoryStorage()`, 2 MB limit, `.csv` filter) and `csv-parse/sync`.
+   - Validates every row independently (`name`, `email`, duplicate email in DB or earlier in CSV, existing `Cohort` by name/ID, `domain` allowed in that Cohort's `domains[]`, `status`).
+   - Imports valid rows and returns `{ summary: { totalRows, importedCount, failedCount }, imported, errors }` with 1-based row numbers.
+3. **Pagination & Multi-Filter Search (`GET /api/interns`)**:
+   - Supports `?page=1&limit=10` (max `limit=100`), `?search=`, `?cohort=`, `?domain=`, and `?status=`.
+   - Returns `{ interns, total, pagination: { total, page, limit, totalPages } }`.

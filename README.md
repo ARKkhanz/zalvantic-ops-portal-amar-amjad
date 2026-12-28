@@ -92,7 +92,15 @@ npm test
 - **Defense-in-Depth on Passwords**: Marking `passwordHash` with `select: false` on the Mongoose schema and stripping `passwordHash` and `__v` in `toJSON` prevents accidental credential leakage even if a user document is serialized directly.
 - **Dual-Secret JWT & Silent Refresh**: Signing short-lived access tokens (`15m`) and longer-lived refresh tokens (`7d`) with distinct secrets limits exposure if an access token is compromised, while allowing the React `AuthProvider` to transparently refresh expired access tokens on `401` responses before redirecting to `/login`.
 
-## Week 2 Learning Log
+## Week 3 Learning Log
+- **Row-Level Partial CSV Import**: Parsing CSV rows with `csv-parse/sync` and validating each row independently with Zod + in-memory `Set` duplicate tracking ensures 55 valid rows still import cleanly when 5 rows fail, returning exact 1-based row numbers and error reasons.
+- **Backward-Compatible Schema Evolution**: Adding `cohortId` (`ObjectId` ref to `Cohort`) alongside the existing `cohort` string field on `Intern` allowed Week 3 relational cohort linking and domain validation without breaking Week 2 integration tests.
+
+### CSV Import Format (`POST /api/interns/import`)
+```csv
+name,email,domain,cohort,status
+Alex Rivera,alex.rivera@example.com,MERN / MEAN Stack,Cohort 2026-Q1,active
+```
 - **Server-Side RBAC as Source of Truth**: Hiding UI buttons and redirecting routes in React improves UX, but real security requires `requireRole(...allowedRoles)` on the Express router plus ownership checks (`intern.user._id === req.user.userId`) on `GET /api/interns/:id`.
 - **Express Route Ordering (`/me` before `/:id`)**: Registering `/api/interns/me` ahead of `/api/interns/:id` ensures Express does not try to validate `"me"` as a 24-character MongoDB ObjectId.
 - **Cross-Collection Search**: Supporting `?search=<term>` across populated user fields (`name`, `email`) and `Intern` fields (`domain`, `cohort`, `status`) via escaped regex matching keeps filtering fast and predictable without adding full-text index complexity prematurely.
