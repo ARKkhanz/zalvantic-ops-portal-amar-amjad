@@ -176,3 +176,13 @@ Defined in `ops-portal/server/src/models/Intern.ts`:
 - **Headers & Payloads**: Strict `helmet()` CSP, `X-Frame-Options: DENY`, `nosniff`, `1mb` JSON payload limit, and recursive NoSQL operator (`$` / `.`) sanitization middleware.
 - **Rate Limiting**: `authRateLimiter` on `/api/auth/login` and `/api/auth/register` + `apiRateLimiter` on `/api`.
 - **Audit Logs**: `AuditLog` collection + `GET /api/audit-logs` (Admin-only) + `/audit-logs` UI viewer.
+
+---
+
+## Week 8 - Final Release (v1.0.0), Containerization, CI/CD & Capstone Verification
+
+- Multi-Stage Production Containers: ops-portal/server/Dockerfile, ops-portal/client/Dockerfile, ops-portal/client/nginx.conf, and ops-portal/docker-compose.yml.
+- GitHub Actions CI/CD Pipeline: .github/workflows/ci.yml running server build, all 8 Jest suites, and client Vite build.
+- Readiness Probe: /api/health reports live MongoDB connection status, version 1.0.0, and uptime.
+- Capstone End-to-End Test Suite: ops-portal/server/tests/capstone-e2e.test.ts.
+- Production Deployment Runbook: ops-portal/docs/deployment.md.

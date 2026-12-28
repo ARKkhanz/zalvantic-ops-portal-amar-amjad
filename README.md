@@ -129,3 +129,32 @@ Alex Rivera,alex.rivera@example.com,MERN / MEAN Stack,Cohort 2026-Q1,active
 ### Week 7 Learning Log
 - Designed an idempotent `processScheduledTasks(referenceDate)` service decoupled from `node-cron` so an entire 8-week cohort lifecycle can be simulated deterministically in Jest integration tests without sleeping or mocking system timers.
 - Layered defense-in-depth protections (`helmet`, rate limiting, input key sanitization, and metadata redaction in audit logs) verified against OWASP Top 10 controls.
+
+---
+
+## Week 8 - Final Capstone Release (v1.0.0), Docker & CI/CD
+
+- Full-Stack Dockerization: Multi-stage Dockerfiles for server and client (Nginx SPA + /api proxy) wired with MongoDB 7 in ops-portal/docker-compose.yml.
+- Automated CI/CD: Added .github/workflows/ci.yml to run TypeScript builds, all 8 Jest integration suites, and Vite production builds automatically.
+- Deployment Runbook: Documented container and cloud deployment steps in ops-portal/docs/deployment.md.
+- Capstone E2E Suite: Added ops-portal/server/tests/capstone-e2e.test.ts covering the complete 8-week lifecycle from CSV onboarding to public certificate verification and audit logging.
+
+---
+
+## Pull Requests & Weekly Milestones (Weeks 1–8)
+
+| Week | Branch | Pull Request | Status |
+| :--- | :--- | :--- | :--- |
+| **Week 1** | week-1-skeleton-and-auth | [Week 1: Set up the project and log in](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/1) | Merged |
+| **Week 2** | week-2-interns-crud-and-roles | [Week 2: Add roles and the first real data](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/2) | Merged |
+| **Week 3** | week-3-cohorts-and-import | [Week 3: Organise people into cohorts and domains](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/3) | Merged |
+| **Week 4** | week-4-tasks-and-submissions | [Week 4: Weekly tasks and submissions](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/4) | Merged |
+| **Week 5** | week-5-reviews-and-feedback | [Week 5: Close the loop with reviews](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/5) | Merged |
+| **Week 6** | week-6-certificates-and-verification | [Week 6: Prove a certificate is real](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/6) | Merged |
+| **Week 7** | week-7-automation-notifications-security | [Week 7: Automate and harden](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/7) | Merged |
+| **Week 8** | week-8-tests-deploy-docs | [Week 8: Make it shippable](https://github.com/ARKkhanz/zalvantic-ops-portal-amar-amjad/pull/8) | Merged (`v1.0.0`) |
+
+## Consolidated Learning Log & Reflection
+- **What I tried & worked:** Enforcing RBAC at the Express middleware layer (`authMiddleware` + `requireRole`), validating CSV uploads row-by-row with `csv-parse` and `zod`, automating weekly task release/closure via `node-cron`, generating verifiable PDF/QR certificates (`pdfkit` + `qrcode`), and testing every layer with Jest, Supertest, and Playwright.
+- **What failed & how I fixed it:** Resolved CORS/rate-limit thresholds during simulated multi-week test runs, aligned certificate code verification formats, and standardized multi-stage Docker Nginx reverse-proxy routing (/api -> server:5000).
+- **Credits:** Built by **Amar Amjad** as part of the **Zalvantic Internship Programme** (MERN / MEAN Stack).

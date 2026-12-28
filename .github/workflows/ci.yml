@@ -1,0 +1,67 @@
+﻿name: Zalvantic Ops Portal CI
+
+on:
+  push:
+    branches: [main, "week-*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  server-build-and-test:
+    name: Server Build & Jest Integration Suites
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ops-portal/server
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: ops-portal/server/package-lock.json
+
+      - name: Install server dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck & build
+        run: npm run build
+
+      - name: Run Jest integration & E2E suites
+        env:
+          NODE_ENV: test
+          JWT_ACCESS_SECRET: ci-access-secret-key
+          JWT_REFRESH_SECRET: ci-refresh-secret-key
+        run: npm test
+
+  client-build-and-e2e:
+    name: Client Build & Playwright E2E Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ops-portal/client
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: ops-portal/client/package-lock.json
+
+      - name: Install client dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build production SPA bundle
+        run: npm run build
+
+      - name: Run Playwright E2E tests
+        run: npm run test:e2e

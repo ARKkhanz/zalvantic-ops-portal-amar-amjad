@@ -1,11 +1,12 @@
-import cors from 'cors';
+﻿import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import mongoose from 'mongoose';
 import { errorMiddleware, notFoundHandler } from './middleware/error.middleware';
 import { apiRateLimiter } from './middleware/rateLimit.middleware';
 import { sanitizeInputMiddleware } from './middleware/sanitize.middleware';
-import authRouter from './routes/auth.routes';
 import auditRouter from './routes/audit.routes';
+import authRouter from './routes/auth.routes';
 import certificateRouter from './routes/certificate.routes';
 import cohortRouter from './routes/cohort.routes';
 import internRouter from './routes/intern.routes';
@@ -42,8 +43,13 @@ app.use(sanitizeInputMiddleware);
 app.use('/api', apiRateLimiter);
 
 app.get('/api/health', (_req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
   res.status(200).json({
     status: 'ok',
+    service: 'zalvantic-ops-portal-api',
+    version: '1.0.0',
+    database: dbReady ? 'connected' : 'disconnected',
+    uptimeSeconds: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),
   });
 });
