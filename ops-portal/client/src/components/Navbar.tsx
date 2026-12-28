@@ -1,0 +1,58 @@
+import { ReactNode } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
+
+interface NavbarProps {
+  extraActions?: ReactNode;
+}
+
+export function Navbar({ extraActions }: NavbarProps) {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  if (!user) {
+    return null;
+  }
+
+  const canViewInterns = user.role === 'admin' || user.role === 'reviewer';
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
+
+  return (
+    <header className="topbar">
+      <div className="topbar-inner">
+        <div className="topbar-brand">
+          <span>Zalvantic Operations Portal</span>
+          <span className={`role-badge role-${user.role}`}>{user.role.toUpperCase()}</span>
+        </div>
+
+        <nav className="nav-links" aria-label="Main navigation">
+          <NavLink
+            to="/dashboard"
+            className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
+          >
+            Dashboard
+          </NavLink>
+          {canViewInterns && (
+            <NavLink
+              to="/interns"
+              className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
+            >
+              Interns Directory
+            </NavLink>
+          )}
+        </nav>
+
+        <div className="topbar-actions">
+          {extraActions}
+          <button className="btn btn-secondary" type="button" onClick={handleLogout}>
+            Log out
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

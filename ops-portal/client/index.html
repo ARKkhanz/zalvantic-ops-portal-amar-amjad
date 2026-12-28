@@ -322,6 +322,202 @@
         color: var(--text-muted);
         font-weight: 500;
       }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .nav-link {
+        padding: 0.45rem 0.85rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+
+      .nav-link:hover {
+        background: var(--surface-muted);
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .nav-link-active {
+        background: #eff6ff;
+        color: var(--primary);
+      }
+
+      .alert-notice {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1e40af;
+        border-radius: 10px;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
+      }
+
+      .toolbar-filters {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex: 1;
+        min-width: 240px;
+        flex-wrap: wrap;
+      }
+
+      .search-input {
+        flex: 1;
+        min-width: 220px;
+      }
+
+      .status-select {
+        width: auto;
+        min-width: 150px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 0.85rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+
+      .data-table th {
+        background: var(--surface-muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+
+      .data-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: capitalize;
+      }
+
+      .status-active {
+        background: #ecfdf5;
+        color: #047857;
+      }
+
+      .status-inactive {
+        background: #f1f5f9;
+        color: #475569;
+      }
+
+      .status-completed {
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+
+      .status-dropped {
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+
+      .row-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .btn-sm {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.82rem;
+        border-radius: 8px;
+      }
+
+      .btn-danger {
+        background: var(--danger-bg);
+        border-color: var(--danger-border);
+        color: var(--danger-text);
+      }
+
+      .btn-danger:hover:not(:disabled) {
+        background: #fee2e2;
+      }
+
+      .btn-primary-inline {
+        width: auto;
+        margin-top: 0;
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .btn-primary-inline:hover:not(:disabled) {
+        background: var(--primary-hover);
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.48);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        z-index: 50;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 480px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.65rem;
+        margin-top: 1.25rem;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 2rem 1rem;
+        color: var(--text-muted);
+      }
     </style>
   </head>
   <body>

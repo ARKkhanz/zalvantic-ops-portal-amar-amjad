@@ -83,3 +83,26 @@ Defined in `ops-portal/server/src/models/User.ts`:
    - On `GET /api/auth/me`, if the client receives `401 Unauthorized` (e.g., expired access token), `useAuth` sends `POST /api/auth/refresh` with the stored `refreshToken`.
    - The server verifies `refreshToken` against `JWT_REFRESH_SECRET`, confirms the user still exists in MongoDB, and issues a fresh `accessToken`.
    - The client persists the new `accessToken`, retries `GET /api/auth/me`, or clears local session tokens and redirects to `/login` if refresh fails.
+
+---
+
+## 5. Week 2: Role-Based Access Control (RBAC) Matrix
+Server-side authorization is enforced via `requireRole(...allowedRoles)` (`ops-portal/server/src/middleware/role.middleware.ts`), mounted after `authMiddleware`, plus ownership checks for intern self-service routes:
+
+| Endpoint | `admin` | `reviewer` | `intern` |
+| --- | --- | --- | --- |
+| `POST /api/interns` | `201 Created` | `403 Forbidden` | `403 Forbidden` |
+| `GET /api/interns` | `200 OK` (search/filter) | `200 OK` (search/filter) | `403 Forbidden` |
+| `GET /api/interns/me` | `404` (if no intern profile) | `404` (if no intern profile) | `200 OK` (own profile) |
+| `GET /api/interns/:id` | `200 OK` | `200 OK` | `200 OK` (own) / `403 Forbidden` (others) |
+| `PATCH /api/interns/:id` | `200 OK` | `403 Forbidden` | `403 Forbidden` |
+| `DELETE /api/interns/:id` | `200 OK` | `403 Forbidden` | `403 Forbidden` |
+
+## 6. Data Model: `Intern` Schema
+Defined in `ops-portal/server/src/models/Intern.ts`:
+- `user`: `ObjectId` (`ref: 'User'`), required, unique (1-to-1 link to a `User` record; populated with `name`, `email`, `role` in API responses).
+- `cohort`: `String`, trimmed, default `'Unassigned'` (kept string-compatible in Week 2 so Week 3 can introduce dedicated `Cohort` references cleanly).
+- `domain`: `String`, required, trimmed, minimum 2 characters (e.g. `'MERN / MEAN Stack'`, `'AI / ML'`, `'UI/UX Design'`, `'DevOps'`).
+- `status`: `String`, enum `['active', 'inactive', 'completed', 'dropped']`, default `'active'`.
+- `timestamps`: `true` (`createdAt`, `updatedAt`).
+- `toJSON` transform: strips `__v`.
