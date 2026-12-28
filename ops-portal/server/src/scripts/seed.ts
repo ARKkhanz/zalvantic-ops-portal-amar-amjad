@@ -16,6 +16,7 @@ interface SeedUserSpec {
   name: string;
   email: string;
   role: UserRole;
+  domains?: string[];
   internProfile?: {
     domain: string;
     cohort: string;
@@ -33,6 +34,7 @@ const SEED_USERS: SeedUserSpec[] = [
     name: 'Jordan Lee',
     email: 'reviewer@example.com',
     role: 'reviewer',
+    domains: ['MERN / MEAN Stack', 'AI / ML'],
   },
   {
     name: 'Maya Lin',
@@ -117,6 +119,7 @@ async function runSeed(): Promise<void> {
         email: spec.email,
         passwordHash,
         role: spec.role,
+        domains: spec.domains ?? [],
       });
       console.log(`Created ${spec.role}: ${spec.email}`);
     } else {

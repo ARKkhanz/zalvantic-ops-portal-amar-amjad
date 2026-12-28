@@ -7,6 +7,7 @@ export interface IUser extends Document {
   email: string;
   passwordHash: string;
   role: UserRole;
+  domains?: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -35,6 +36,10 @@ const userSchema = new Schema<IUser>(
       type: String,
       enum: ['admin', 'reviewer', 'intern'],
       default: 'intern',
+    },
+    domains: {
+      type: [String],
+      default: [],
     },
   },
   {

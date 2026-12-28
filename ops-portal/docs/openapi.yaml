@@ -19,6 +19,8 @@ tags:
     description: Weekly task scheduling and release-gated access
   - name: Submissions
     description: Intern work submissions and deadline tracking
+  - name: Reviews
+    description: Reviewer queue, rubric grading, and intern feedback timeline
 components:
   securitySchemes:
     bearerAuth:
@@ -446,7 +448,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -457,7 +513,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -485,6 +595,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -513,7 +677,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -534,6 +752,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
           content:
             application/json:
               schema:
@@ -599,7 +871,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Forbidden (Intern role cannot list directory)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Intern role cannot list directory)
           content:
             application/json:
               schema:
@@ -662,7 +988,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Forbidden (Intern accessing another intern's profile)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Intern accessing another intern's profile)
           content:
             application/json:
               schema:
@@ -706,7 +1086,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -717,7 +1151,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -745,6 +1233,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -773,7 +1315,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -794,6 +1390,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
           content:
             application/json:
               schema:
@@ -808,7 +1458,61 @@ paths:
         '201':
           description: Cohort created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -819,7 +1523,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -847,6 +1605,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -875,7 +1687,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -896,6 +1762,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
         '409':
           description: Duplicate cohort name
     get:
@@ -908,6 +1828,60 @@ paths:
           description: Paginated cohorts list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
   /api/cohorts/{id}:
     parameters:
       - in: path
@@ -934,7 +1908,61 @@ paths:
         '200':
           description: Cohort updated
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -945,7 +1973,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -973,6 +2055,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1001,7 +2137,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1022,6 +2212,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -1033,7 +2277,61 @@ paths:
         '400':
           description: Cohort still has assigned interns
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1044,7 +2342,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1072,6 +2424,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1100,7 +2506,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1121,6 +2581,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Interns]
       summary: Update an intern profile (Admin only)
@@ -1152,7 +2666,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1163,7 +2731,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1191,6 +2813,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1219,7 +2895,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1240,6 +2970,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
           content:
             application/json:
               schema:
@@ -1283,7 +3067,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1294,7 +3132,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1322,6 +3214,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1350,7 +3296,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1371,6 +3371,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
           content:
             application/json:
               schema:
@@ -1385,7 +3439,61 @@ paths:
         '201':
           description: Cohort created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1396,7 +3504,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1424,6 +3586,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1452,7 +3668,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1473,6 +3743,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
         '409':
           description: Duplicate cohort name
     get:
@@ -1485,6 +3809,60 @@ paths:
           description: Paginated cohorts list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
   /api/cohorts/{id}:
     parameters:
       - in: path
@@ -1511,7 +3889,61 @@ paths:
         '200':
           description: Cohort updated
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1522,7 +3954,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1550,6 +4036,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1578,7 +4118,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1599,6 +4193,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -1610,7 +4258,61 @@ paths:
         '400':
           description: Cohort still has assigned interns
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1621,7 +4323,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1649,6 +4405,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1677,7 +4487,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1698,6 +4562,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     delete:
       tags: [Interns]
       summary: Delete an intern profile (Admin only)
@@ -1723,7 +4641,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1734,7 +4706,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1762,6 +4788,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1790,7 +4870,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1811,6 +4945,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
           content:
             application/json:
               schema:
@@ -1854,7 +5042,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1865,7 +5107,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1893,6 +5189,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -1921,7 +5271,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -1942,6 +5346,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
           content:
             application/json:
               schema:
@@ -1956,7 +5414,61 @@ paths:
         '201':
           description: Cohort created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -1967,7 +5479,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -1995,6 +5561,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -2023,7 +5643,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -2044,6 +5718,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
         '409':
           description: Duplicate cohort name
     get:
@@ -2056,6 +5784,60 @@ paths:
           description: Paginated cohorts list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
   /api/cohorts/{id}:
     parameters:
       - in: path
@@ -2082,7 +5864,61 @@ paths:
         '200':
           description: Cohort updated
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -2093,7 +5929,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -2121,6 +6011,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -2149,7 +6093,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -2170,6 +6168,60 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -2181,7 +6233,61 @@ paths:
         '400':
           description: Cohort still has assigned interns
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
   /api/tasks:
     post:
       tags: [Tasks]
@@ -2192,7 +6298,61 @@ paths:
         '201':
           description: Task created
         '403':
-          description: Forbidden (Admin role required)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (Admin role required)
         '409':
           description: Duplicate task for cohort, domain, and weekNumber
     get:
@@ -2220,6 +6380,60 @@ paths:
           description: Task details
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
     patch:
       tags: [Tasks]
       summary: Update task (Admin only)
@@ -2248,7 +6462,61 @@ paths:
         '200':
           description: Submission updated
         '403':
-          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+          description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics (unreleased, wrong cohort/domain, or late submission blocked)
   /api/submissions/my:
     get:
       tags: [Submissions]
@@ -2269,3 +6537,57 @@ paths:
           description: Paginated submissions list
         '403':
           description: Forbidden
+  /api/reviews/queue:
+    get:
+      tags: [Reviews]
+      summary: List pending submissions for review (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Pending submissions queue
+        '403':
+          description: Forbidden
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      summary: Grade a submission with rubric scores (0-10 each, total 0-40) and feedback
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created and submission status updated
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden (out of domain or insufficient role)
+    get:
+      tags: [Reviews]
+      summary: List completed reviews (Reviewer & Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Completed reviews
+  /api/reviews/submission/{submissionId}:
+    get:
+      tags: [Reviews]
+      summary: Get review for a submission (Owner intern, assigned reviewer, or admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review details
+        '403':
+          description: Forbidden
+        '404':
+          description: Review not found
+  /api/interns/me/timeline:
+    get:
+      tags: [Reviews]
+      summary: Get chronological Week 1-8 progress timeline for the logged-in intern
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Timeline entries and summary metrics
