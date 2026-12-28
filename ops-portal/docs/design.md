@@ -145,3 +145,16 @@ Defined in `ops-portal/server/src/models/Intern.ts`:
    - `User.domains[]` optionally scopes `reviewer` users to specific domains (`403 Forbidden` if accessing another domain); `admin` users have unrestricted access.
 3. **Intern Progress Timeline (`GET /api/interns/me/timeline`)**:
    - Aggregates all released tasks for the intern's cohort/domain with their submissions, rubric scores, reviewer feedback, and summary metrics (`averageScore`, `approvedCount`).
+
+---
+
+## 10. Week 6: Certificates, PDF/QR & Public Verification
+1. **Certificate Model (`ops-portal/server/src/models/Certificate.ts`)**:
+   - `intern` (`ObjectId`, unique), `code` (48-char hex from `crypto.randomBytes(24).toString('hex')`, unique, indexed), `holderName`, `domain`, `cohortName`, `issuedAt`.
+2. **Automatic 8-Task Issuance (`checkAndIssueCertificate`)**:
+   - Triggered automatically inside `submitReview()` whenever `outcome === 'approved'`.
+   - Verifies distinct approved tasks for `weekNumber` 1–8 === 8 before issuing (idempotent if already issued).
+3. **PDF & QR Generation (`ops-portal/server/src/services/pdf.service.ts`)**:
+   - Uses `pdfkit` and `qrcode` to render a landscape A4 completion certificate embedding a QR code pointing to `/verify/:code`.
+4. **Public Verification (`GET /api/certificates/verify/:code` & `/verify/:code`)**:
+   - Unauthenticated endpoint returning `{ valid: true, certificate }` (`200`) or `{ valid: false, message: 'Certificate not found' }` (`404`).

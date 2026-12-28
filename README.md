@@ -102,7 +102,13 @@ name,email,domain,cohort,status
 Alex Rivera,alex.rivera@example.com,MERN / MEAN Stack,Cohort 2026-Q1,active
 ```
 
-## Week 5 Learning Log
+## Week 6 Learning Log
+- **Cryptographic Verification Codes**: Using `crypto.randomBytes(24).toString('hex')` produces unguessable 48-character verification codes, preventing enumeration of issued certificates.
+- **Event-Driven Certificate Issuance**: Hooking `checkAndIssueCertificate(internId)` into review approval (`outcome === 'approved'`) ensures certificates are issued idempotently the moment an intern's 8th weekly task is approved, without manual admin intervention.
+
+### Public Certificate Verification
+- Frontend route: `http://localhost:5173/verify/:code` (no login required)
+- API endpoint: `GET /api/certificates/verify/:code`
 - **Atomic Status Transitions**: Updating `Submission.status` to `'approved'` or `'changes_requested'` alongside persisting the `Review` rubric ensures the pending review queue (`/api/reviews/queue`) and intern timeline (`/api/interns/me/timeline`) stay in sync.
 - **Domain-Scoped Reviewer RBAC**: Enforcing `User.domains[]` on both queue queries and review mutations guarantees reviewers only grade submissions within their assigned domains while admins retain global visibility.
 - **Server-Side Release & Deadline Gates**: Enforcing `now < task.releaseAt` (`403 Forbidden`) and `now > task.dueAt` (`allow_late` -> `isLate: true`, `block_late` -> `403 Forbidden`) on the Express API prevents client-side clock manipulation or premature submissions to future weeks.

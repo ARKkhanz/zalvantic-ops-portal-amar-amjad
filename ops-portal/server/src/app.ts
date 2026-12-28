@@ -3,6 +3,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { errorMiddleware, notFoundHandler } from './middleware/error.middleware';
 import authRouter from './routes/auth.routes';
+import certificateRouter from './routes/certificate.routes';
 import cohortRouter from './routes/cohort.routes';
 import internRouter from './routes/intern.routes';
 import reviewRouter from './routes/review.routes';
@@ -33,6 +34,7 @@ app.use('/api/cohorts', cohortRouter);
 app.use('/api/tasks', taskRouter);
 app.use('/api/submissions', submissionRouter);
 app.use('/api/reviews', reviewRouter);
+app.use('/api/certificates', certificateRouter);
 
 app.use(notFoundHandler);
 app.use(errorMiddleware);

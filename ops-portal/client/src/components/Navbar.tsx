@@ -72,6 +72,12 @@ export function Navbar({ extraActions }: NavbarProps) {
               </NavLink>
             </>
           )}
+          <NavLink
+            to="/certificate"
+            className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
+          >
+            {user.role === 'intern' ? 'Certificate' : 'Certificates'}
+          </NavLink>
         </nav>
 
         <div className="topbar-actions">
