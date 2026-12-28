@@ -1,0 +1,85 @@
+# Zalvantic Internship Operations Portal — Week 1 Design Document
+
+## 1. Overview & Architecture
+Week 1 establishes the foundational monorepo structure (`ops-portal`), Express + TypeScript backend API (`server`), React + Vite + TypeScript frontend (`client`), MongoDB persistence (`User` model), and stateless JWT access/refresh authentication.
+
+```
+[ React + Vite Client (localhost:5173) ]
+        |  HTTPS / JSON (CORS: CLIENT_ORIGIN)
+        |  Authorization: Bearer <accessToken>
+        v
+[ Express API Server (localhost:5000) ]
+        |  Helmet, CORS, Zod validation, JWT middleware
+        v
+[ MongoDB (127.0.0.1:27017/zalvantic-ops-portal) ]
+```
+
+### Separation of Express Concerns
+- `src/app.ts` initializes `helmet()`, `cors()`, `express.json()`, routes (`/api/health`, `/api/auth`), 404 handling, and centralized error middleware, exporting `app` without calling `.listen()`. This allows Supertest + `mongodb-memory-server` integration tests to import `app` directly.
+- `src/server.ts` loads `.env` via `dotenv`, validates required environment variables (`MONGODB_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`), connects to MongoDB via Mongoose, and starts listening on `PORT`.
+
+## 2. Directory Layout
+```
+ops-portal/
+├── .env.example
+├── docker-compose.yml
+├── docs/
+│   ├── design.md
+│   └── openapi.yaml
+├── server/
+│   ├── .env.example
+│   ├── jest.config.ts
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── src/
+│   │   ├── app.ts
+│   │   ├── server.ts
+│   │   ├── controllers/auth.controller.ts
+│   │   ├── jobs/.gitkeep
+│   │   ├── middleware/
+│   │   │   ├── auth.middleware.ts
+│   │   │   └── error.middleware.ts
+│   │   ├── models/User.ts
+│   │   ├── routes/auth.routes.ts
+│   │   └── services/auth.service.ts
+│   └── tests/auth.test.ts
+└── client/
+    ├── .env.example
+    ├── index.html
+    ├── package.json
+    ├── tsconfig.json
+    └── src/
+        ├── App.tsx
+        ├── main.tsx
+        ├── routes.tsx
+        ├── api/auth.api.ts
+        ├── components/ProtectedRoute.tsx
+        ├── hooks/useAuth.tsx
+        └── pages/
+            ├── DashboardPage.tsx
+            ├── LoginPage.tsx
+            └── RegisterPage.tsx
+```
+
+## 3. Data Model: `User` Schema
+Defined in `ops-portal/server/src/models/User.ts`:
+- `name`: `String`, required, trimmed, minimum 2 characters.
+- `email`: `String`, required, unique index, lowercase, trimmed.
+- `passwordHash`: `String`, required, `select: false` (never returned by default queries).
+- `role`: `String`, enum `['admin', 'reviewer', 'intern']`, default `'intern'` (prepares for Week 2 RBAC without implementing Week 2 endpoints yet).
+- `timestamps`: `true` (`createdAt`, `updatedAt`).
+- `toJSON` transform: strips `passwordHash` and `__v` from serialized documents.
+
+## 4. Authentication & JWT Access/Refresh Flow
+1. **Password Storage**: Passwords are hashed using `bcrypt` with 10 salt rounds during registration (`POST /api/auth/register`) and verified via `bcrypt.compare` during login (`POST /api/auth/login`).
+2. **Dual-Secret JWT Issuance**:
+   - **Access Token** (`JWT_ACCESS_EXPIRES_IN=15m`): Signed with `JWT_ACCESS_SECRET`. Payload: `{ userId, email, role }`.
+   - **Refresh Token** (`JWT_REFRESH_EXPIRES_IN=7d`): Signed with `JWT_REFRESH_SECRET`. Payload: `{ userId }`.
+3. **Protected Route Guard (`authMiddleware`)**:
+   - Extracts `Authorization: Bearer <token>` header.
+   - Verifies signature and expiry using `JWT_ACCESS_SECRET`.
+   - Attaches `{ userId, email, role }` to `req.user` or responds with `401 Unauthorized` on missing, non-Bearer, malformed, wrong-secret, or expired tokens.
+4. **Silent Refresh Flow (Frontend & Backend)**:
+   - On `GET /api/auth/me`, if the client receives `401 Unauthorized` (e.g., expired access token), `useAuth` sends `POST /api/auth/refresh` with the stored `refreshToken`.
+   - The server verifies `refreshToken` against `JWT_REFRESH_SECRET`, confirms the user still exists in MongoDB, and issues a fresh `accessToken`.
+   - The client persists the new `accessToken`, retries `GET /api/auth/me`, or clears local session tokens and redirects to `/login` if refresh fails.

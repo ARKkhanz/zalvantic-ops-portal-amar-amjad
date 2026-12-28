@@ -2,7 +2,81 @@
 
 Full-stack TypeScript operations portal built for managing internship cohorts, tasks, submissions, reviews, and certificates.
 
-## Project Structure
-- `ops-portal/server` — Express, TypeScript, Mongoose, Zod, and JWT authentication API.
-- `ops-portal/client` — React, Vite, and TypeScript frontend application.
-- `ops-portal/docs` — Architecture design documents and OpenAPI specifications.
+## Repository Layout
+- `ops-portal/server` — Express, TypeScript, Mongoose, Zod, bcrypt, and JWT authentication API.
+- `ops-portal/client` — React, Vite, and TypeScript single-page application.
+- `ops-portal/docs` — Architecture design documentation (`design.md`) and OpenAPI 3.0 specification (`openapi.yaml`).
+- `ops-portal/docker-compose.yml` — Local MongoDB 7 service definition.
+
+---
+
+## Local Setup Instructions
+
+### Prerequisites
+- Node.js 20+ and npm
+- MongoDB 7+ (local installation or Docker via `ops-portal/docker-compose.yml`)
+
+### 1. Start MongoDB (Optional via Docker)
+```bash
+cd ops-portal
+docker compose up -d
+```
+
+### 2. Configure Environment Variables
+Copy each `.env.example` to `.env` and populate values:
+
+**Backend (`ops-portal/server/.env`)**
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/zalvantic-ops-portal
+JWT_ACCESS_SECRET=<strong-random-access-secret>
+JWT_REFRESH_SECRET=<strong-random-refresh-secret>
+JWT_ACCESS_EXPIRES_IN=15m
+JWT_REFRESH_EXPIRES_IN=7d
+CLIENT_ORIGIN=http://localhost:5173
+```
+
+**Frontend (`ops-portal/client/.env`)**
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### 3. Install & Run the Backend (`ops-portal/server`)
+```bash
+cd ops-portal/server
+npm install
+npm run dev
+```
+The API server starts on `http://localhost:5000` (health check: `GET /api/health`).
+
+To build TypeScript for production:
+```bash
+npm run build
+```
+
+### 4. Install & Run the Frontend (`ops-portal/client`)
+```bash
+cd ops-portal/client
+npm install
+npm run dev
+```
+The Vite dev server starts on `http://localhost:5173`.
+
+To verify the production TypeScript & Vite build:
+```bash
+npm run build
+```
+
+### 5. Run Automated Tests
+Integration tests use Jest, Supertest, and `mongodb-memory-server`, so no external MongoDB process is required:
+```bash
+cd ops-portal/server
+npm test
+```
+
+---
+
+## Week 1 Learning Log
+- **Express App vs Server Separation**: Exporting the configured Express instance from `src/app.ts` separately from `src/server.ts` allows Supertest integration tests to mount the full HTTP pipeline against an in-memory MongoDB instance without binding a network port.
+- **Defense-in-Depth on Passwords**: Marking `passwordHash` with `select: false` on the Mongoose schema and stripping `passwordHash` and `__v` in `toJSON` prevents accidental credential leakage even if a user document is serialized directly.
+- **Dual-Secret JWT & Silent Refresh**: Signing short-lived access tokens (`15m`) and longer-lived refresh tokens (`7d`) with distinct secrets limits exposure if an access token is compromised, while allowing the React `AuthProvider` to transparently refresh expired access tokens on `401` responses before redirecting to `/login`.
