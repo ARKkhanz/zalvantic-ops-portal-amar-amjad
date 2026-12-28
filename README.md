@@ -101,6 +101,10 @@ npm test
 name,email,domain,cohort,status
 Alex Rivera,alex.rivera@example.com,MERN / MEAN Stack,Cohort 2026-Q1,active
 ```
+
+## Week 4 Learning Log
+- **Server-Side Release & Deadline Gates**: Enforcing `now < task.releaseAt` (`403 Forbidden`) and `now > task.dueAt` (`allow_late` -> `isLate: true`, `block_late` -> `403 Forbidden`) on the Express API prevents client-side clock manipulation or premature submissions to future weeks.
+- **Scoped Visibility**: Automatically scoping `GET /api/tasks` to the authenticated intern's `cohort` and `domain` (and filtering out unreleased tasks) ensures interns only see relevant, active assignments.
 - **Server-Side RBAC as Source of Truth**: Hiding UI buttons and redirecting routes in React improves UX, but real security requires `requireRole(...allowedRoles)` on the Express router plus ownership checks (`intern.user._id === req.user.userId`) on `GET /api/interns/:id`.
 - **Express Route Ordering (`/me` before `/:id`)**: Registering `/api/interns/me` ahead of `/api/interns/:id` ensures Express does not try to validate `"me"` as a 24-character MongoDB ObjectId.
 - **Cross-Collection Search**: Supporting `?search=<term>` across populated user fields (`name`, `email`) and `Intern` fields (`domain`, `cohort`, `status`) via escaped regex matching keeps filtering fast and predictable without adding full-text index complexity prematurely.

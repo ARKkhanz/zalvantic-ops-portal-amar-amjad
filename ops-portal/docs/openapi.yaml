@@ -15,6 +15,10 @@ tags:
     description: Role-protected intern profile management, CSV import, and directory search
   - name: Cohorts
     description: Cohort and domain management
+  - name: Tasks
+    description: Weekly task scheduling and release-gated access
+  - name: Submissions
+    description: Intern work submissions and deadline tracking
 components:
   securitySchemes:
     bearerAuth:
@@ -443,6 +447,93 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
           content:
             application/json:
               schema:
@@ -616,6 +707,93 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
           content:
             application/json:
               schema:
@@ -631,6 +809,93 @@ paths:
           description: Cohort created
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
         '409':
           description: Duplicate cohort name
     get:
@@ -670,6 +935,93 @@ paths:
           description: Cohort updated
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -682,6 +1034,93 @@ paths:
           description: Cohort still has assigned interns
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
     patch:
       tags: [Interns]
       summary: Update an intern profile (Admin only)
@@ -714,6 +1153,93 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
           content:
             application/json:
               schema:
@@ -758,6 +1284,93 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
           content:
             application/json:
               schema:
@@ -773,6 +1386,93 @@ paths:
           description: Cohort created
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
         '409':
           description: Duplicate cohort name
     get:
@@ -812,6 +1512,93 @@ paths:
           description: Cohort updated
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -824,6 +1611,93 @@ paths:
           description: Cohort still has assigned interns
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
     delete:
       tags: [Interns]
       summary: Delete an intern profile (Admin only)
@@ -850,6 +1724,93 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
           content:
             application/json:
               schema:
@@ -894,6 +1855,93 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
           content:
             application/json:
               schema:
@@ -909,6 +1957,93 @@ paths:
           description: Cohort created
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
         '409':
           description: Duplicate cohort name
     get:
@@ -948,6 +2083,93 @@ paths:
           description: Cohort updated
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden
     delete:
       tags: [Cohorts]
       summary: Delete cohort if no interns are assigned (Admin only)
@@ -960,3 +2182,90 @@ paths:
           description: Cohort still has assigned interns
         '403':
           description: Forbidden (Admin role required)
+  /api/tasks:
+    post:
+      tags: [Tasks]
+      summary: Create a weekly task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Task created
+        '403':
+          description: Forbidden (Admin role required)
+        '409':
+          description: Duplicate task for cohort, domain, and weekNumber
+    get:
+      tags: [Tasks]
+      summary: List tasks (Role-aware; interns see only released tasks in their cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task list
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Tasks]
+      summary: Get task details (403 for interns if unreleased or different cohort/domain)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task details
+        '403':
+          description: Forbidden
+    patch:
+      tags: [Tasks]
+      summary: Update task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Task deleted
+  /api/tasks/{taskId}/submit:
+    post:
+      tags: [Submissions]
+      summary: Submit or update work for a released task (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Submission created
+        '200':
+          description: Submission updated
+        '403':
+          description: Forbidden (unreleased, wrong cohort/domain, or late submission blocked)
+  /api/submissions/my:
+    get:
+      tags: [Submissions]
+      summary: List logged-in intern submissions (Intern only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Intern submissions
+  /api/submissions:
+    get:
+      tags: [Submissions]
+      summary: List all submissions with filters and pagination (Admin and Reviewer only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated submissions list
+        '403':
+          description: Forbidden

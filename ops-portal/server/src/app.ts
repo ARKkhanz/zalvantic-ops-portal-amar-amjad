@@ -5,6 +5,8 @@ import { errorMiddleware, notFoundHandler } from './middleware/error.middleware'
 import authRouter from './routes/auth.routes';
 import cohortRouter from './routes/cohort.routes';
 import internRouter from './routes/intern.routes';
+import submissionRouter from './routes/submission.routes';
+import taskRouter from './routes/task.routes';
 
 const app = express();
 
@@ -27,6 +29,8 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRouter);
 app.use('/api/interns', internRouter);
 app.use('/api/cohorts', cohortRouter);
+app.use('/api/tasks', taskRouter);
+app.use('/api/submissions', submissionRouter);
 
 app.use(notFoundHandler);
 app.use(errorMiddleware);
