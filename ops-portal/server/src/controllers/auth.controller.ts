@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { AppError } from '../middleware/error.middleware';
+import { recordAuditLog } from '../services/audit.service';
 import {
   getCurrentUser,
   loginSchema,
@@ -24,8 +25,25 @@ export async function login(req: Request, res: Response, next: NextFunction): Pr
   try {
     const parsed = loginSchema.parse(req.body);
     const result = await loginUser(parsed);
+    await recordAuditLog({
+      actor: result.user.id,
+      actorRole: result.user.role,
+      action: 'AUTH_LOGIN_SUCCESS',
+      entityType: 'User',
+      entityId: result.user.id,
+      metadata: { email: result.user.email },
+      ip: req.ip,
+    });
     res.status(200).json(result);
   } catch (err) {
+    await recordAuditLog({
+      actor: null,
+      actorRole: 'anonymous',
+      action: 'AUTH_LOGIN_FAILED',
+      entityType: 'User',
+      metadata: { email: typeof req.body?.email === 'string' ? req.body.email : 'unknown' },
+      ip: req.ip,
+    });
     next(err);
   }
 }

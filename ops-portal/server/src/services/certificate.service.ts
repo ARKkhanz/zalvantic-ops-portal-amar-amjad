@@ -1,5 +1,7 @@
 import crypto from 'crypto';
 import { AppError } from '../middleware/error.middleware';
+import { recordAuditLog } from './audit.service';
+import { sendCertificateIssuedEmail } from './email.service';
 import { Certificate, ICertificate } from '../models/Certificate';
 import { Cohort } from '../models/Cohort';
 import { IIntern, Intern } from '../models/Intern';
@@ -150,6 +152,33 @@ export async function checkAndIssueCertificate(internId: string): Promise<{
   if (intern.status === 'active') {
     intern.status = 'completed';
     await intern.save();
+  }
+
+  await recordAuditLog({
+    actor: null,
+    actorRole: 'system',
+    action: 'CERTIFICATE_ISSUED',
+    entityType: 'Certificate',
+    entityId: created._id.toString(),
+    metadata: {
+      internId: intern._id.toString(),
+      code,
+      domain: intern.domain,
+      cohortName: progress.cohortName,
+    },
+  });
+
+  const internEmail = isPopulatedUser(intern.user) ? intern.user.email : undefined;
+  if (internEmail) {
+    const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+    await sendCertificateIssuedEmail({
+      to: internEmail,
+      internName: holderName,
+      domain: intern.domain,
+      cohortName: progress.cohortName,
+      code,
+      verifyUrl: `${clientOrigin}/verify/${code}`,
+    });
   }
 
   return {
